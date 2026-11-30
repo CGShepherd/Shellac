@@ -172,7 +172,7 @@ def _add_channel(sheet, channel, index, y):
     # LF output and COMMON returns to the op-amp feedback pin. Each branch is
     # physically visible from LF output through R and C to one selector contact.
     swb = sheet.add_component(Component(
-        f"SW{base}1", "ProjectShellac:Bass_Select_Block",
+        f"SW{base}1", "ProjectShellac:NKK_NR01_Bass_Physical",
         f"{channel} BASS 1P5", Point(165, y-58),
         fields={"Function": "Select complete RS+C branch"}, on_board=False,
     ))
@@ -208,13 +208,14 @@ def _add_channel(sheet, channel, index, y):
     # Passive treble selector. The main 750-ohm path remains continuous; each
     # selected capacitor is a visible branch from its contact to 0VA.
     swt = sheet.add_component(Component(
-        f"SW{base}2", "ProjectShellac:Treble_Select_Block",
+        f"SW{base}2", "ProjectShellac:NKK_NR01_Treble_Physical",
         f"{channel} TREBLE 1P5", Point(270, y),
         fields={"Function": "Select passive treble capacitor"}, on_board=False,
     ))
     # Split the main passive path explicitly at the selector common pin.
     # This avoids an endpoint-on-segment overlap where KiCad sees the COMMON
     # branch as disconnected even though Foundry's coordinate graph joins it.
+    sheet.add_no_connect_pin(swt, "FLAT_NC")
     treble_common = pin_position(swt, "COMMON")
     sheet.connect_points(rt_2, treble_common)
 

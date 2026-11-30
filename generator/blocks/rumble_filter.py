@@ -52,7 +52,7 @@ def _opamp_block(ref: str, channel: str, section: str, at: Point) -> Component:
 def _bypass_switch(ref: str, at: Point) -> Component:
     return Component(
         ref=ref,
-        lib_id="ProjectShellac:Switch_Bypass_Block",
+        lib_id="ProjectShellac:NKK_UB226_Rumble_Physical",
         value="STEREO RUMBLE BYPASS",
         at=at,
         footprint="",

@@ -44,15 +44,19 @@ PIN_COUNTS = {
     "ProjectShellac:Mode_Switch_Block": 7,
     "ProjectShellac:TE_MRJE3404_3P4T_Physical": 15,
     "ProjectShellac:Switch_Bypass_Block": 6,
+    "ProjectShellac:NKK_UB226_Rumble_Physical": 6,
     "ProjectShellac:Balanced_Line_Driver_Block": 8,
     "ProjectShellac:Switch_Mute_Block": 6,
+    "ProjectShellac:NKK_UB226_Mute_Physical": 6,
     "ProjectShellac:DIP_Switch_Block": 16,
     "ProjectShellac:Panel_Control_Block": 1,
     "ProjectShellac:Hierarchy_Port_Anchor": 1,
     "ProjectShellac:Power_Rail_Source": 1,
     "ProjectShellac:Panel_LED_Block": 2,
     "ProjectShellac:Bass_Select_Block": 6,
+    "ProjectShellac:NKK_NR01_Bass_Physical": 6,
     "ProjectShellac:Treble_Select_Block": 5,
+    "ProjectShellac:NKK_NR01_Treble_Physical": 6,
     "ProjectShellac:Service_Header_4Gang": 8,
     "ProjectShellac:Service_Header_2Gang": 4,
     "ProjectShellac:Cartridge_Personality_Socket": 4,
@@ -246,15 +250,19 @@ def embedded_custom_symbol_ids():
         "ProjectShellac:Mode_Switch_Block",
         "ProjectShellac:TE_MRJE3404_3P4T_Physical",
         "ProjectShellac:Switch_Bypass_Block",
+        "ProjectShellac:NKK_UB226_Rumble_Physical",
         "ProjectShellac:Balanced_Line_Driver_Block",
         "ProjectShellac:Switch_Mute_Block",
+        "ProjectShellac:NKK_UB226_Mute_Physical",
         "ProjectShellac:DIP_Switch_Block",
         "ProjectShellac:Panel_Control_Block",
         "ProjectShellac:Hierarchy_Port_Anchor",
         "ProjectShellac:Power_Rail_Source",
         "ProjectShellac:Panel_LED_Block",
         "ProjectShellac:Bass_Select_Block",
+        "ProjectShellac:NKK_NR01_Bass_Physical",
         "ProjectShellac:Treble_Select_Block",
+        "ProjectShellac:NKK_NR01_Treble_Physical",
         "ProjectShellac:Service_Header_4Gang",
         "ProjectShellac:Service_Header_2Gang",
         "ProjectShellac:Cartridge_Personality_Socket",
@@ -557,6 +565,19 @@ def local_symbol_library():
         (pin passive line (at 15.24 3.81 180) (length 5.08) (name "R_OUT" {eff(1.0)}) (number "6" {eff(1.0)}))
       )
     )
+    (symbol "ProjectShellac:NKK_UB226_Rumble_Physical" (pin_names (offset 0.8)) (exclude_from_sim no) (in_bom no) (on_board no)
+      (property "Reference" "SW" (id 0) (at 0 -17.0 0) {eff()})
+      (property "Value" "RUMBLE_BYPASS_2P2T" (id 1) (at 0 17.0 0) {eff()})
+      (symbol "NKK_UB226_Rumble_Physical_0_1"
+        (rectangle (start -10.16 -10.16) (end 10.16 10.16) (stroke (width 0.1524) (type solid)) (fill (type none)))
+        (pin passive line (at -15.24 -7.62 0) (length 5.08) (name "L_DIRECT" {eff(1.0)}) (number "3" {eff(1.0)}))
+        (pin passive line (at -15.24 -2.54 0) (length 5.08) (name "L_FILTER" {eff(1.0)}) (number "2" {eff(1.0)}))
+        (pin passive line (at -15.24 2.54 0) (length 5.08) (name "R_DIRECT" {eff(1.0)}) (number "6" {eff(1.0)}))
+        (pin passive line (at -15.24 7.62 0) (length 5.08) (name "R_FILTER" {eff(1.0)}) (number "5" {eff(1.0)}))
+        (pin passive line (at 15.24 -3.81 180) (length 5.08) (name "L_OUT" {eff(1.0)}) (number "1" {eff(1.0)}))
+        (pin passive line (at 15.24 3.81 180) (length 5.08) (name "R_OUT" {eff(1.0)}) (number "4" {eff(1.0)}))
+      )
+    )
     (symbol "ProjectShellac:Balanced_Line_Driver_Block" (pin_names (offset 0.8)) (exclude_from_sim no) (in_bom yes) (on_board yes)
       (property "Reference" "U" (id 0) (at 0 -17.0 0) {eff()})
       (property "Value" "THAT1646" (id 1) (at 0 17.0 0) {eff()})
@@ -583,6 +604,19 @@ def local_symbol_library():
         (pin passive line (at -15.24 7.62 0) (length 5.08) (name "R_MUTE" {eff(1.0)}) (number "4" {eff(1.0)}))
         (pin passive line (at 15.24 -3.81 180) (length 5.08) (name "L_OUT" {eff(1.0)}) (number "5" {eff(1.0)}))
         (pin passive line (at 15.24 3.81 180) (length 5.08) (name "R_OUT" {eff(1.0)}) (number "6" {eff(1.0)}))
+      )
+    )
+    (symbol "ProjectShellac:NKK_UB226_Mute_Physical" (pin_names (offset 0.8)) (exclude_from_sim no) (in_bom no) (on_board no)
+      (property "Reference" "SW" (id 0) (at 0 -17.0 0) {eff()})
+      (property "Value" "OUTPUT_MUTE_2P2T" (id 1) (at 0 17.0 0) {eff()})
+      (symbol "NKK_UB226_Mute_Physical_0_1"
+        (rectangle (start -10.16 -10.16) (end 10.16 10.16) (stroke (width 0.1524) (type solid)) (fill (type none)))
+        (pin passive line (at -15.24 -7.62 0) (length 5.08) (name "L_SIGNAL" {eff(1.0)}) (number "3" {eff(1.0)}))
+        (pin passive line (at -15.24 -2.54 0) (length 5.08) (name "L_MUTE" {eff(1.0)}) (number "2" {eff(1.0)}))
+        (pin passive line (at -15.24 2.54 0) (length 5.08) (name "R_SIGNAL" {eff(1.0)}) (number "6" {eff(1.0)}))
+        (pin passive line (at -15.24 7.62 0) (length 5.08) (name "R_MUTE" {eff(1.0)}) (number "5" {eff(1.0)}))
+        (pin passive line (at 15.24 -3.81 180) (length 5.08) (name "L_OUT" {eff(1.0)}) (number "1" {eff(1.0)}))
+        (pin passive line (at 15.24 3.81 180) (length 5.08) (name "R_OUT" {eff(1.0)}) (number "4" {eff(1.0)}))
       )
     )
     (symbol "ProjectShellac:LT5400_Network" (pin_names (offset 0.8)) (exclude_from_sim no) (in_bom yes) (on_board yes)
@@ -707,6 +741,19 @@ def local_symbol_library():
         (pin passive line (at -15.24 10.16 0) (length 5.08) (name "RIAA" {eff(1.0)}) (number "6" {eff(1.0)}))
       )
     )
+    (symbol "ProjectShellac:NKK_NR01_Bass_Physical" (pin_names (offset 0.8)) (exclude_from_sim no) (in_bom no) (on_board no)
+      (property "Reference" "SW" (id 0) (at 0 -15.0 0) {eff()})
+      (property "Value" "BASS_1P5" (id 1) (at 0 15.0 0) {eff()})
+      (symbol "NKK_NR01_Bass_Physical_0_1"
+        (rectangle (start -10.16 -12.70) (end 10.16 12.70) (stroke (width 0.1524) (type solid)) (fill (type none)))
+        (pin passive line (at 15.24 0 180) (length 5.08) (name "COMMON" {eff(1.0)}) (number "C" {eff(1.0)}))
+        (pin passive line (at -15.24 -10.16 0) (length 5.08) (name "OUT" {eff(1.0)}) (number "1" {eff(1.0)}))
+        (pin passive line (at -15.24 -5.08 0) (length 5.08) (name "B200" {eff(1.0)}) (number "2" {eff(1.0)}))
+        (pin passive line (at -15.24 0 0) (length 5.08) (name "B400" {eff(1.0)}) (number "3" {eff(1.0)}))
+        (pin passive line (at -15.24 5.08 0) (length 5.08) (name "B500" {eff(1.0)}) (number "4" {eff(1.0)}))
+        (pin passive line (at -15.24 10.16 0) (length 5.08) (name "RIAA" {eff(1.0)}) (number "5" {eff(1.0)}))
+      )
+    )
     (symbol "ProjectShellac:Treble_Select_Block" (pin_names (offset 0.8)) (exclude_from_sim no) (in_bom no) (on_board no)
       (property "Reference" "SW" (id 0) (at 0 -12.0 0) {eff()})
       (property "Value" "TREBLE_1P5" (id 1) (at 0 12.0 0) {eff()})
@@ -717,6 +764,19 @@ def local_symbol_library():
         (pin passive line (at 15.24 -2.54 180) (length 5.08) (name "T2121" {eff(1.0)}) (number "3" {eff(1.0)}))
         (pin passive line (at 15.24 2.54 180) (length 5.08) (name "T3400" {eff(1.0)}) (number "4" {eff(1.0)}))
         (pin passive line (at 15.24 7.62 180) (length 5.08) (name "T5800" {eff(1.0)}) (number "5" {eff(1.0)}))
+      )
+    )
+    (symbol "ProjectShellac:NKK_NR01_Treble_Physical" (pin_names (offset 0.8)) (exclude_from_sim no) (in_bom no) (on_board no)
+      (property "Reference" "SW" (id 0) (at 0 -12.0 0) {eff()})
+      (property "Value" "TREBLE_1P5" (id 1) (at 0 12.0 0) {eff()})
+      (symbol "NKK_NR01_Treble_Physical_0_1"
+        (rectangle (start -10.16 -10.16) (end 10.16 10.16) (stroke (width 0.1524) (type solid)) (fill (type none)))
+        (pin passive line (at -15.24 0 0) (length 5.08) (name "COMMON" {eff(1.0)}) (number "C" {eff(1.0)}))
+        (pin passive line (at 15.24 -7.62 180) (length 5.08) (name "T1600" {eff(1.0)}) (number "2" {eff(1.0)}))
+        (pin passive line (at 15.24 -2.54 180) (length 5.08) (name "T2121" {eff(1.0)}) (number "3" {eff(1.0)}))
+        (pin passive line (at 15.24 2.54 180) (length 5.08) (name "T3400" {eff(1.0)}) (number "4" {eff(1.0)}))
+        (pin passive line (at 15.24 7.62 180) (length 5.08) (name "T5800" {eff(1.0)}) (number "5" {eff(1.0)}))
+        (pin passive line (at 0 15.24 270) (length 5.08) (name "FLAT_NC" {eff(1.0)}) (number "1" {eff(1.0)}))
       )
     )
   )
@@ -757,6 +817,13 @@ def symbol_instance(c, instance_path, standalone_path=None):
                     [f"P{p}-{t}" for p in "123" for t in range(1, 5)])
               if c.lib_id == "ProjectShellac:TE_MRJE3404_3P4T_Physical"
               else tuple(str(pin) for pin in range(1, PIN_COUNTS.get(c.lib_id, 2) + 1)))
+
+        from generator.model.nkk_terminal_map import SYMBOL_DEFINITIONS
+        for old_name, (physical_name, mapping) in SYMBOL_DEFINITIONS.items():
+            if c.lib_id == "ProjectShellac:" + physical_name:
+                pins = tuple(mapping.values())
+                if old_name == "Treble_Select_Block":
+                    pins = pins + ("1",)
     else:
         reference=physical["reference"]
         value=physical["value"]

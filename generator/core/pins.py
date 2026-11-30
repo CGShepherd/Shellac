@@ -192,6 +192,22 @@ SYMBOL_PIN_CONTRACTS: dict[str, dict[str, PinContract]] = {
     },
 }
 
+
+# R02 physical NKK application symbols. Preserve the
+# existing electrical connection coordinates.
+from generator.model.nkk_terminal_map import SYMBOL_DEFINITIONS
+
+for legacy_name, (physical_name, mapping) in SYMBOL_DEFINITIONS.items():
+    old = SYMBOL_PIN_CONTRACTS["ProjectShellac:" + legacy_name]
+    new = {
+        semantic: PinContract(mapping[semantic], contract.offset)
+        for semantic, contract in old.items()
+    }
+    if legacy_name == "Treble_Select_Block":
+        new["FLAT_NC"] = PinContract("1", Point(0.0, 15.24))
+    SYMBOL_PIN_CONTRACTS["ProjectShellac:" + physical_name] = new
+
+
 _DIP_Y = (-8.89, -6.35, -3.81, -1.27, 1.27, 3.81, 6.35, 8.89)
 SYMBOL_PIN_CONTRACTS["ProjectShellac:DIP_Switch_Block"] = {
     name: contract

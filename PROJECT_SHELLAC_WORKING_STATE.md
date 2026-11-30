@@ -1,4 +1,33 @@
-## CURRENT — S35B-R02 SCH105 physical migration
+## CURRENT — S35B-R02 six NKK physical schematic migration
+
+**Status:** seven-control physical schematic migration verified.
+Native PCB installation and fabrication remain HELD.
+
+- Source baseline: `de12fbb324ea449fa6f78dc1a44f93c8854ccdd0`.
+- Four NR01 switches use manufacturer C and 1-5 terminals.
+- Two UB226 switches use manufacturer 1-6 terminals.
+- Treble FLAT positions are explicit NC contacts.
+- Raised pushbuttons: BYPASS and RUN.
+- Depressed pushbuttons: FILTER IN and MUTE.
+- Native translated connectivity partitions unchanged.
+- Existing physical TE implementation preserved.
+- Native ERC: {'total': 8, 'errors': 8, 'warnings': 0, 'categories': {'label_dangling': 8}}.
+- Regression: {'passed': 812, 'failures': ['tests/test_ae071b_native_mechanical_ownership.py::test_ae071b_mounting_holes_are_board_owned_locked_and_output_excluded', 'tests/test_ae071b_native_mechanical_ownership.py::test_ae071b_native_audit_enforces_mechanical_ownership_and_pose', 'tests/test_ae075a_placement_and_sense_cap.py::test_ae075a_native_product_origins_are_inside_edgecuts', 'tests/test_sr043_native_board_audit.py::test_ae071b_board_owned_mounting_holes_are_persistently_protected']}.
+- Evidence: `C:\Users\chris\Dropbox\000_Projects\000_Audio\Shellac_Engineering_Staging\reports\S35B_R02_NKK_MIGRATION_20261130T180306831410Z`.
+- Evidence JSON SHA-256: `39422446a97cb1d31dae0ff7da398fa0eaa22c650d6976ddd9467f5ef84f41ef`.
+- Native production PCB SHA-256: `063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B`.
+- All four release permissions remain false.
+
+**Next transaction:** reconcile exact NR01 and UB226
+manufacturer footprint geometry and board-side registration,
+then integrate all seven physical controls into the native
+220 x 148 mm PCB without reopening accepted part selection.
+
+NOT FOR FABRICATION.
+
+---
+
+## HISTORICAL — S35B-R02 SCH105 physical migration
 
 **Status:** physical schematic migration verified;
 PCB installation and fabrication remain HELD.

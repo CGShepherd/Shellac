@@ -49,7 +49,7 @@ def _driver(ref: str, ch: str, at: Point) -> Component:
 def _mute(ref: str, at: Point) -> Component:
     return Component(
         ref=ref,
-        lib_id="ProjectShellac:Switch_Mute_Block",
+        lib_id="ProjectShellac:NKK_UB226_Mute_Physical",
         value="STEREO OUTPUT MUTE",
         at=at,
         footprint="",
