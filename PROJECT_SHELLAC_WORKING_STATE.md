@@ -1,3 +1,25 @@
+## S35B-R02 TE 1.30 MM DEVELOPMENT PAD ACCEPTANCE
+
+Decision: Accept TE MRJE3404 circular pad diameter 1.300 mm with nominal
+0.762 mm drill as the preferred DEVELOPMENT footprint. Keep the P18 1.420 mm
+source immutable. Local KiCad 10.0.7 shadow DRC reported 40 TE copper-clearance
+violations before, zero after; 396 to 356 total board DRC violations,
+432 unconnected items unchanged. This is NOT a clean-board DRC result.
+
+Separate R02 candidate: `generator/footprints/candidates/TE_MRJE3404_R02_130PAD_DEV_NONFAB.kicad_mod`
+Candidate SHA-256: `999421F6605F8B228CFB8C81895402827692589C4461080780D023763A6CE1F0`
+Original P18 SHA-256: `9F2CC841DE1A2692A9C461B72E5B1F9A55199A3C690BCD21078D5CCBED8913B3`
+Original minimum nominal pad gap: 0.144852 mm.
+Revised minimum nominal pad gap: 0.264852 mm.
+Revised nominal annular ring: 0.269 mm (unqualified).
+
+Open: manufacturer housing angular registration; verified terminal-to-net
+contract; finished hole and annular ring tolerances; native seven-switch
+population and full mechanical fit. Routing/layout/BOM/manufacturing holds remain.
+The development candidate is NOT installed in the production PCB.
+
+---
+
 ## S35B-R02 TE FOOTPRINT CANDIDATE CHECKPOINT
 
 The TE MRJE3404 P18 fifteen-terminal candidate is now retained
