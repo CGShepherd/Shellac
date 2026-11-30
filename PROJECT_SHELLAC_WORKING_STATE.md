@@ -1,3 +1,47 @@
+## S35B-R02 REGRESSION MIGRATION CHECKPOINT — 2026-11-30
+
+Status: IMPLEMENTATION IN PROGRESS; NOT FOR FABRICATION.
+
+Git baseline before this checkpoint: dd42c07d735a70810195981b2c8c74e923f068d8
+PCB SHA-256: 063cbaaadebe333cc04fdaaf3deb39f846bf52d8d0a4ed1187c77e08aa264f3b
+
+Implemented:
+- NKK UB2 Mute/Rumble selection in live control models and BOM.
+- Selected lower aluminium carrier in control architecture.
+- Main PCB native outline 220 x 148 mm.
+- H802 relocated to (148.100001, 125.7291) mm.
+- Seven panel-to-electrical reference bindings implemented and tested.
+- Historical PCB provenance checks separated from current PCB bytes.
+- Superseded C&K test assertions corrected.
+
+Full regression (reported 30 November 2026):
+785 passed; 4 failed; 789 total.
+Targeted regression: 29 passed.
+
+Four remaining failures:
+- AE-071B native mounting-hole outline mismatch.
+- AE-071B native mounting-hole pose mismatch.
+- AE-075A native-board integrity mismatch.
+- SR-043 native mounting-hole pose mismatch.
+
+Cause: older SR-040 frozen 220 x 140 mm four-hole contract
+does not describe the current 220 x 148 mm board and selected
+six-support lower-carrier architecture.
+
+Do not alter historical frozen evidence to manufacture passing tests.
+
+Next implementation priority:
+- Integrate physical switch footprints for SW3001, SW3501,
+  SW3002, SW3502, SW501, SW1071 and SW801.
+- Use verified production terminal mappings and manufacturer CAD.
+- Implement the approved lower-carrier mounting arrangement.
+- Qualify native KiCad geometry, schematic connectivity and DRC.
+
+Final routing, layout freeze, BOM freeze and manufacturing release
+remain HELD.
+
+---
+
 ## S35B-R02 IMPLEMENTATION CHECKPOINT — 2026-11-30
 
 Status: PARTIAL IMPLEMENTATION; NOT FABRICATION RELEASED.
