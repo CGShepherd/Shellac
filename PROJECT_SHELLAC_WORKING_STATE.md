@@ -1,3 +1,44 @@
+## CURRENT — S35B-R02 TE physical symbol staged; integration held (30 November 2026)
+
+- **Authority:** local R02 implementation branch, parent HEAD
+  `92b82515b2b27d3cc9a1bf5c53f0417232b0b70d`.
+  This entry describes the *transaction based on* that HEAD; the new HEAD is
+  printed by the transaction. Push/merge are separate actions.
+- **Accepted decision:** TE MRJE3404 development pad Ø1.300 mm, nominal drill
+  Ø0.762 mm; nominal annular ring 0.269 mm and minimum copper gap 0.264852 mm.
+  Original P18 Ø1.420 mm footprint remains immutable. KiCad 10.0.7 isolated
+  shadow clearance findings fell from 40 to zero; 432 unrouted connections
+  remained. This is not fabrication qualification.
+- **Electrical contract:** `generator/model/te_mrje3404_terminal_map.py`
+  maps all 15 labelled terminals, with P3-1/P3-2/P3-4 explicitly NC.
+  Local previous transaction reported 5 targeted tests PASS.
+- **This transaction:** add a *staged, uninstantiated* native symbol library
+  definition `ProjectShellac:TE_MRJE3404_3P4T_Physical` with all 15 named
+  manufacturer terminals and corresponding schematic pin contracts. Writer
+  handles named pin IDs rather than incorrectly generating numeric 1–15
+  aliases. No claim that SW501 has been electrically migrated.
+- **Critical open:** replace live 7-pin virtual `SW501` with this 15-contact
+  representation, duplicate nets onto every applicable throw, preserve C3
+  unused throws NC, and validate actual generated KiCad netlist plus ERC.
+  Physical B.Cu/shaft flats angular registration and PCB/DRC/DFM remain open.
+- **Other controls:** NR01 four rotaries and UB2 two pushbuttons still require
+  manufacturer-labelled symbols, verified footprints, and physical population.
+- **PCB:** native 220×148 mm `out/kicad/ProjectShellac.kicad_pcb` SHA-256
+  `063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B`;
+  256 existing footprints, no seven control footprints, 0 tracks/vias.
+- **Regression:** prior reported full suite 785 passed / 4 known historical
+  support/outline failures; this transaction runs targeted regression only.
+  Do not rewrite frozen SR-040 four-hole authority to force passing tests.
+- **Holds unchanged:** `final_routing=false`, `layout_freeze=false`,
+  `bom_freeze=false`, `manufacturing_release=false`. NOT FOR FABRICATION.
+
+**Next transaction:** migrate SW501 on SCH105 to real fifteen-terminal nets,
+perform native ERC/netlist verification and board-side registration; then
+integrate the four NR01 and two UB2 real controls without revisiting the
+accepted hardware selections.
+
+---
+
 ## S35B-R02 TE 1.30 MM DEVELOPMENT PAD ACCEPTANCE
 
 Decision: Accept TE MRJE3404 circular pad diameter 1.300 mm with nominal

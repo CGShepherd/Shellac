@@ -42,6 +42,7 @@ PIN_COUNTS = {
     "ProjectShellac:Rotary_Switch_Block": 2,
     "ProjectShellac:OpAmp_Buffer_Block": 5,
     "ProjectShellac:Mode_Switch_Block": 7,
+    "ProjectShellac:TE_MRJE3404_3P4T_Physical": 15,
     "ProjectShellac:Switch_Bypass_Block": 6,
     "ProjectShellac:Balanced_Line_Driver_Block": 8,
     "ProjectShellac:Switch_Mute_Block": 6,
@@ -243,6 +244,7 @@ def embedded_custom_symbol_ids():
         "ProjectShellac:OpAmp_Buffer_Block",
         "ProjectShellac:TestPoint",
         "ProjectShellac:Mode_Switch_Block",
+        "ProjectShellac:TE_MRJE3404_3P4T_Physical",
         "ProjectShellac:Switch_Bypass_Block",
         "ProjectShellac:Balanced_Line_Driver_Block",
         "ProjectShellac:Switch_Mute_Block",
@@ -520,6 +522,28 @@ def local_symbol_library():
         (pin passive line (at 15.24 5.08 180) (length 5.08) (name "R_OUT" {eff(1.0)}) (number "7" {eff(1.0)}))
       )
     )
+    (symbol "ProjectShellac:TE_MRJE3404_3P4T_Physical" (pin_names (offset 0.8)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+      (property "Reference" "SW" (id 0) (at 0 -24.0 0) {eff()})
+      (property "Value" "TE MRJE3404 3P4T" (id 1) (at 0 24.0 0) {eff()})
+      (symbol "TE_MRJE3404_3P4T_Physical_0_1"
+        (rectangle (start -20.32 -19.05) (end 20.32 19.05) (stroke (width 0.1524) (type solid)) (fill (type none)))
+        (pin passive line (at -25.4 -5.08 0) (length 5.08) (name "C1" {eff(1.0)}) (number "C1" {eff(1.0)}))
+        (pin passive line (at -25.4 0 0) (length 5.08) (name "C2" {eff(1.0)}) (number "C2" {eff(1.0)}))
+        (pin passive line (at -25.4 5.08 0) (length 5.08) (name "C3" {eff(1.0)}) (number "C3" {eff(1.0)}))
+        (pin passive line (at 25.4 -13.97 180) (length 5.08) (name "P1-1" {eff(1.0)}) (number "P1-1" {eff(1.0)}))
+        (pin passive line (at 25.4 -11.43 180) (length 5.08) (name "P1-2" {eff(1.0)}) (number "P1-2" {eff(1.0)}))
+        (pin passive line (at 25.4 -8.89 180) (length 5.08) (name "P1-3" {eff(1.0)}) (number "P1-3" {eff(1.0)}))
+        (pin passive line (at 25.4 -6.35 180) (length 5.08) (name "P1-4" {eff(1.0)}) (number "P1-4" {eff(1.0)}))
+        (pin passive line (at 25.4 -3.81 180) (length 5.08) (name "P2-1" {eff(1.0)}) (number "P2-1" {eff(1.0)}))
+        (pin passive line (at 25.4 -1.27 180) (length 5.08) (name "P2-2" {eff(1.0)}) (number "P2-2" {eff(1.0)}))
+        (pin passive line (at 25.4 1.27 180) (length 5.08) (name "P2-3" {eff(1.0)}) (number "P2-3" {eff(1.0)}))
+        (pin passive line (at 25.4 3.81 180) (length 5.08) (name "P2-4" {eff(1.0)}) (number "P2-4" {eff(1.0)}))
+        (pin passive line (at 25.4 6.35 180) (length 5.08) (name "P3-1" {eff(1.0)}) (number "P3-1" {eff(1.0)}))
+        (pin passive line (at 25.4 8.89 180) (length 5.08) (name "P3-2" {eff(1.0)}) (number "P3-2" {eff(1.0)}))
+        (pin passive line (at 25.4 11.43 180) (length 5.08) (name "P3-3" {eff(1.0)}) (number "P3-3" {eff(1.0)}))
+        (pin passive line (at 25.4 13.97 180) (length 5.08) (name "P3-4" {eff(1.0)}) (number "P3-4" {eff(1.0)}))
+      )
+    )
     (symbol "ProjectShellac:Switch_Bypass_Block" (pin_names (offset 0.8)) (exclude_from_sim no) (in_bom no) (on_board no)
       (property "Reference" "SW" (id 0) (at 0 -17.0 0) {eff()})
       (property "Value" "RUMBLE_BYPASS_2P2T" (id 1) (at 0 17.0 0) {eff()})
@@ -729,7 +753,10 @@ def symbol_instance(c, instance_path, standalone_path=None):
         reference=c.ref
         value=c.value
         unit=1
-        pins=tuple(str(pin) for pin in range(1, PIN_COUNTS.get(c.lib_id, 2) + 1))
+        pins=(tuple([f"C{p}" for p in "123"] +
+                    [f"P{p}-{t}" for p in "123" for t in range(1, 5)])
+              if c.lib_id == "ProjectShellac:TE_MRJE3404_3P4T_Physical"
+              else tuple(str(pin) for pin in range(1, PIN_COUNTS.get(c.lib_id, 2) + 1)))
     else:
         reference=physical["reference"]
         value=physical["value"]
