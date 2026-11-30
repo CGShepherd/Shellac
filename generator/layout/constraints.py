@@ -139,7 +139,7 @@ def build_layout_baseline() -> LayoutBaseline:
             minimum_usable_width_mm=190.0,
             minimum_usable_depth_mm=125.0,
             preferred_usable_width_mm=220.0,
-            preferred_usable_depth_mm=140.0,
+            preferred_usable_depth_mm=148.0,
             board_edge_clearance_mm=5.0,
             mounting_hole_keepout_mm=10.0,
             access_rule="Selected audio enclosure family requires vertically removable top/base access after PCB-mounted controls and detachable end-panel harnesses are fitted.",

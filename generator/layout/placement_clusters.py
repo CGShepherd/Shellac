@@ -97,7 +97,7 @@ def _cluster(
 
 def build_cluster_placement_baseline(
     width_mm: float = 220.0,
-    depth_mm: float = 140.0,
+    depth_mm: float = 148.0,
 ) -> ClusterPlacementBaseline:
     # Local import avoids a generator.layout <-> generator.mechanical package
     # initialisation cycle when mechanical placement is imported directly.

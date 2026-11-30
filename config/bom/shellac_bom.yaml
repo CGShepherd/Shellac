@@ -101,12 +101,12 @@ items:
   topology: left_leg_to_MONO_AVG_permanent_right_leg_to_MONO_R_LEG_switched_only_in_L+R
 - id: BOM-CTRL-RUMBLE
   function: rumble_filter_bypass
-  manufacturer: C&K
-  mpn: 7201SYCBE
+  manufacturer: NKK
+  mpn: UB226SKG03N-5C
   requirement: stereo_DPDT_BBM
   status: SELECTED
   decision: DEC-027
-  mounting: pcb_through_hole_plus_1/4-40_threaded_top_cover_bushing
+  mounting: direct_main_pcb_without_local_raisers
   physical_ownership: MAIN_AUDIO_PCB_DIRECT_SELECTED_PHYSICAL_MIGRATION_PENDING
   physical_architecture_reconciled_by: AE-076B
   physical_partition: MAIN_AUDIO_PCB_DIRECT
@@ -115,12 +115,12 @@ items:
   note: AE-076B direct main-PCB ownership local to SCH107; installed-plane fit/footprint/XY remain open for AE-076B2 MCAD.
 - id: BOM-CTRL-MUTE
   function: output_mute_command
-  manufacturer: C&K
-  mpn: 7201SYCBE
+  manufacturer: NKK
+  mpn: UB226SKG03N-5C
   requirement: stereo_DPDT_BBM
   status: SELECTED
   decision: DEC-027
-  mounting: pcb_through_hole_plus_1/4-40_threaded_top_cover_bushing
+  mounting: direct_main_pcb_without_local_raisers
   physical_ownership: MAIN_AUDIO_PCB_DIRECT_SELECTED_PHYSICAL_MIGRATION_PENDING
   physical_architecture_reconciled_by: AE-076B
   physical_partition: MAIN_AUDIO_PCB_DIRECT

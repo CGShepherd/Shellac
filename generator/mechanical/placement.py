@@ -65,7 +65,7 @@ def validate_synthesis(model: PlacementSynthesis) -> list[str]:
     return issues
 
 
-def build_placement_synthesis(width_mm: float = 220.0, depth_mm: float = 140.0) -> PlacementSynthesis:
+def build_placement_synthesis(width_mm: float = 220.0, depth_mm: float = 148.0) -> PlacementSynthesis:
     baseline = build_layout_baseline()
     if width_mm < baseline.envelope.minimum_usable_width_mm or depth_mm < baseline.envelope.minimum_usable_depth_mm:
         raise ValueError("board dimensions are below the frozen minimum architecture envelope")

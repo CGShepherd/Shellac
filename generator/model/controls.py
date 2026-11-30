@@ -40,12 +40,12 @@ MATRIX_MOUNTING=(
     "exact numbered 15-terminal B.Cu footprint, contact map, MCAD, panel and tolerance HOLD"
 )
 
-TOGGLE_MANUFACTURER="C&K"
-TOGGLE_MPN="7201SYCBE"
+TOGGLE_MANUFACTURER="NKK"
+TOGGLE_MPN="UB226SKG03N-5C"
 TOGGLE_MOUNTING=(
-    "PCB through-hole PC pins with 1/4-40 threaded bushing through top cover; "
-    "AE-076B direct main-audio-PCB ownership; six supports establish the primary datum; "
-    "exact installed-plane fit/footprint/XY remain open pending MCAD"
+    "Direct main-PCB mounting without local raisers; "
+    "NKK UB2 panel aperture and actuation require fabrication verification; "
+    "exact terminal footprint and electrical pin map remain open"
 )
 
 LED_MANUFACTURER="Vishay"
@@ -105,11 +105,11 @@ CONTROLS=(
         "Two poles select L/R/MONO_AVG outputs; third pole connects the R 4.7k averaging leg only in L+R, eliminating intentional L-R coupling in other modes.",
         MATRIX_MANUFACTURER,MATRIX_MPN,None,MATRIX_MOUNTING),
     ControlDefinition(
-        "SW904","Rumble filter","DPDT toggle",("BYPASS","IN"),
+        "SW904","Rumble filter","DPDT latching pushbutton",("BYPASS","IN"),
         "Selects direct or SCH107-filtered path for both channels.",
         TOGGLE_MANUFACTURER,TOGGLE_MPN,None,TOGGLE_MOUNTING),
     ControlDefinition(
-        "SW905","Output mute","DPDT toggle",("RUN","MUTE"),
+        "SW905","Output mute","DPDT latching pushbutton",("RUN","MUTE"),
         "Mechanical DPDT input mute immediately before THAT1646; RUN selects channel-mode signal and MUTE selects 0VA; no relay/timer/comparator architecture.",
         TOGGLE_MANUFACTURER,TOGGLE_MPN,None,TOGGLE_MOUNTING),
 )
@@ -130,7 +130,7 @@ def validate_controls()->None:
     assert CONTROLS[4].mpn==MATRIX_MPN and CONTROLS[4].control_type=="3P4T rotary"
     assert CONTROLS[5].mpn==CONTROLS[6].mpn==TOGGLE_MPN
     assert "three-pillar" in CONTROLS[4].mounting and MATRIX_FALLBACK_MPN is None
-    assert all("1/4-40" in c.mounting for c in CONTROLS[5:])
+    assert all("without local raisers" in c.mounting for c in CONTROLS[5:])
     # AE-076A: retain 8.2 kOhm / 2.4 V design assumption at 17 V;
     # nominal current is ~1.7805 mA and remains intentionally subdued.
     assert 0.0017<LED_CURRENT_A<0.0020

@@ -1,3 +1,41 @@
+## S35B-R02 IMPLEMENTATION CHECKPOINT — 2026-11-30
+
+Status: PARTIAL IMPLEMENTATION; NOT FABRICATION RELEASED.
+
+Git baseline: 3956ed19d4dda209a4588f8267c865bff4dc4df6
+Implementation branch: feature/s35b-r02-seven-control-implementation
+
+Accepted implementation decisions:
+- NKK UB226SKG03N-5C for Mute and Rumble.
+- TE MRJE3404 channel matrix.
+- Four NKK NR01105-series EQ rotaries.
+- 220 x 148 mm main PCB and accepted seven-control layout.
+- Lower sliding aluminium carrier, six PCB supports and independent TE spider.
+- H802 target (148.100001, 125.7291) mm.
+- Proceed with placement, routing and electrical verification.
+
+Implemented in this checkpoint:
+- NKK UB2 selection migrated in control sources and BOM.
+- Lower aluminium carrier selected in control architecture.
+- 220 x 148 mm layout-generator defaults.
+- Native PCB outline extended to 220 x 148 mm.
+- H802 relocated to (148.100001, 125.7291) mm.
+- Existing native footprint population retained.
+
+Native PCB SHA-256:
+063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B
+
+Still outstanding:
+- Seven actual switch footprints and verified pad/net assignments.
+- Native mechanical implementation and clearance qualification.
+- Full regression, ERC, DRC and electrical verification.
+- Physical board routing and manufacturing preparation.
+
+Final routing, layout freeze, BOM freeze and manufacturing release
+remain HELD. Do not treat this checkpoint as qualification.
+
+---
+
 # Project Shellac — Persistent Working State
 
 ## CURRENT — S35B-R01 recovered P21 evidence, 26 November 2026

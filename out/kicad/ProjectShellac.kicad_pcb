@@ -23130,7 +23130,7 @@
 	(footprint "ProjectShellac:Molex_MicroLockPlus_5055780221_1x02_P2.00mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "7931e0c6-edb8-43df-a604-86c0a961265a")
-		(at 140.100001 117.7291)
+		(at 148.100001 125.7291)
 		(tags "5055780221 ")
 		(property "Reference" "H802"
 			(at 0 -4.3791 0)
@@ -58769,7 +58769,7 @@
 	)
 	(gr_line
 		(start 240 20)
-		(end 240 160)
+		(end 240 168)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -58778,7 +58778,7 @@
 		(uuid "d7a108dc-4488-5358-bf61-4029cbce63e1")
 	)
 	(gr_line
-		(start 20 160)
+		(start 20 168)
 		(end 20 20)
 		(stroke
 			(width 0.1)
@@ -58788,8 +58788,8 @@
 		(uuid "e8d3cb71-1dcb-5af9-8c1a-e74ef1b973e1")
 	)
 	(gr_line
-		(start 240 160)
-		(end 20 160)
+		(start 240 168)
+		(end 20 168)
 		(stroke
 			(width 0.1)
 			(type default)
