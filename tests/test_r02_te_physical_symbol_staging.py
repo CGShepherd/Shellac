@@ -1,4 +1,4 @@
-"""R02 staging: a 15-terminal TE KiCad symbol exists, but SW501 is not yet migrated."""
+"""R02 staging: 15-terminal TE symbol and deferred PCB installation."""
 from pathlib import Path
 import hashlib
 import re
@@ -48,5 +48,5 @@ def test_development_geometry_kept_nonproduction():
     candidates = ROOT / 'generator/footprints/candidates'
     matches = [p for p in candidates.glob('*.kicad_mod') if hashlib.sha256(p.read_bytes()).hexdigest() == SHA]
     assert len(matches) == 1
-    assert LIB not in (ROOT / 'generator/blocks/mode_matrix.py').read_text(encoding='utf-8')
+    assert LIB in (ROOT / 'generator/blocks/mode_matrix.py').read_text(encoding='utf-8')
     assert 'TE_MRJE3404' not in (ROOT / 'out/kicad/ProjectShellac.kicad_pcb').read_text(encoding='utf-8')

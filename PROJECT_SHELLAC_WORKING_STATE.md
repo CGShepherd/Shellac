@@ -1,4 +1,34 @@
-## CURRENT — S35B-R02 TE physical symbol staged; integration held (30 November 2026)
+## CURRENT — S35B-R02 SCH105 physical migration
+
+**Status:** physical schematic migration verified;
+PCB installation and fabrication remain HELD.
+
+- Source baseline: `270ea821e1e798751e1d2b5abec717a50bedf22a`.
+- SW501 now uses the physical fifteen-terminal TE symbol.
+- Twelve connected terminals and three explicit NC contacts.
+- Approved four-mode truth table retained.
+- Native KiCad 10.0.7 XML netlist verified.
+- Non-SW501 native connectivity partitions unchanged.
+- Native ERC: {'total': 8, 'errors': 8, 'warnings': 0, 'categories': {'label_dangling': 8}}.
+- Full regression: {'passed': 806, 'failures': ['tests/test_ae071b_native_mechanical_ownership.py::test_ae071b_mounting_holes_are_board_owned_locked_and_output_excluded', 'tests/test_ae071b_native_mechanical_ownership.py::test_ae071b_native_audit_enforces_mechanical_ownership_and_pose', 'tests/test_ae075a_placement_and_sense_cap.py::test_ae075a_native_product_origins_are_inside_edgecuts', 'tests/test_sr043_native_board_audit.py::test_ae071b_board_owned_mounting_holes_are_persistently_protected']}.
+- SW501 remains excluded from native PCB population,
+  pending physical registration and footprint installation.
+- PCB SHA-256 unchanged: `063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B`.
+- Native evidence directory: `C:\Users\chris\Dropbox\000_Projects\000_Audio\Shellac_Engineering_Staging\reports\S35B_R02_SCH105_MIGRATION_20261130T175011111982Z`.
+- Evidence JSON SHA-256: `68ea874d6e766d1dc17f61a27a2e744f29178360783ed2600ff06f81b1842dfd`.
+- All four release permissions remain false.
+
+**Next transaction:** migrate the four NR01 and two UB2
+controls using manufacturer terminal identities, then integrate
+the seven controls into the native 220 x 148 mm PCB.
+Do not reopen accepted TE investigations without
+contradictory evidence.
+
+NOT FOR FABRICATION.
+
+---
+
+## HISTORICAL — S35B-R02 TE physical symbol staged; integration held (30 November 2026)
 
 - **Authority:** local R02 implementation branch, parent HEAD
   `92b82515b2b27d3cc9a1bf5c53f0417232b0b70d`.

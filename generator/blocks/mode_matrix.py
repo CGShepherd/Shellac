@@ -4,17 +4,18 @@ from generator.component_selection import bulk_decoupling_capacitor_requirements
 from generator.core.components import Component, capacitor, resistor, testpoint
 from generator.core.geometry import Point
 from generator.core.pins import pin_position
+from generator.model.te_mrje3404_terminal_map import PAD_TO_NET
 from generator.model.mode_matrix import BUFFER_GAIN, DESIGN_OUTPUT_RMS_V, INPUT_BIAS_RESISTOR_OHM, OPAMP, DIRECT_SOURCE_ISOLATION_OHM, SWITCH_TYPE
 
 def _mode_switch(ref: str, at: Point) -> Component:
-    return Component(ref=ref, lib_id="ProjectShellac:Mode_Switch_Block",
+    return Component(ref=ref, lib_id="ProjectShellac:TE_MRJE3404_3P4T_Physical",
         value="MODE 3P4T — MRJE3404", at=at, footprint="",
         fields={"Function":"DUAL L / STEREO / L+R / DUAL R","Type":SWITCH_TYPE,
             "Pole A":"Left output: L / L / MONO_AVG / R",
             "Pole B":"Right output: L / R / MONO_AVG / R",
             "Pole C":"MONO_R_LEG open / open / connect to MONO_AVG / open",
-            "SUM_R symbol pin":"Repurposed as active Pole-C MONO_R_LEG connection",
-            "SUM_L symbol pin":"NC — legacy symbol pin retained cosmetically"}, on_board=False)
+            "Physical terminals":"C1-C3 and P1-1 through P3-4",
+            "Unused terminals":"P3-1, P3-2, P3-4 NC"}, on_board=False)
 
 def _buffer(ref: str, channel: str, at: Point) -> Component:
     return Component(ref=ref,lib_id="ProjectShellac:OpAmp_Buffer_Block",value=f"{channel} MODE BUFFER",at=at,
@@ -28,26 +29,31 @@ def add_mode_matrix(sheet) -> None:
     sheet.add_note("SCH105 AE-041: 3P4T source selection followed by dual OPA1656 unity buffers.")
     sheet.add_note("CCW->CW: DUAL L, STEREO, L+R, DUAL R.")
     sheet.add_note("Pole C connects MONO_R_LEG to MONO_AVG only in L+R; no intentional L-R bridge exists otherwise.")
-    sheet.add_note("Existing Mode_Switch_Block SUM_R pin carries Pole C; SUM_L remains intentionally NC.")
+    sheet.add_note("Physical TE MRJE3404: P3-1, P3-2 and P3-4 intentionally NC.")
     sheet.add_note("BBM switching plus 2.2M input returns prevents materially floating buffer inputs; operational rule MUTE -> MATRIX -> RUN.")
     y_l,y_r=90.0,210.0
     sw=sheet.add_component(_mode_switch("SW501",Point(215.0,150.0)))
-    sheet.add_no_connect_pin(sw,"SUM_L")
-    sheet.connect_pin_to_net(sw,"L_IN","BUFFERED_L",stub_dx=-18.0)
-    sheet.connect_pin_to_net(sw,"R_IN","BUFFERED_R",stub_dx=-18.0)
-    sheet.connect_pin_to_net(sw,"MONO","MONO_AVG",stub_dy=10.0)
-    sheet.connect_pin_to_net(sw,"SUM_R","MONO_R_LEG",stub_dy=-10.0)
+    for terminal, net in PAD_TO_NET.items():
+        if net is None:
+            sheet.add_no_connect_pin(sw, terminal)
+        else:
+            sheet.connect_pin_to_net(
+                sw, terminal, net,
+                stub_dx=-12.70 if terminal.startswith("C") else 12.70,
+            )
     for ref,name,y,net in (("TP501","L_MODE_IN",y_l,"BUFFERED_L"),("TP502","R_MODE_IN",y_r,"BUFFERED_R"),
                            ("TP503","MONO_AVG",170.0,"MONO_AVG"),("TP506","MONO_R_LEG",190.0,"MONO_R_LEG")):
-        tp=sheet.add_component(testpoint(ref,name,Point(145.0 if ref not in ("TP503","TP506") else 215.0,y))); _wire_testpoint(sheet,tp,net)
-    for idx,(ch,y,sw_pin) in enumerate((("L",y_l,"L_OUT"),("R",y_r,"R_OUT"))):
+        tp=sheet.add_component(testpoint(ref,name,Point(145.0,y))); _wire_testpoint(sheet,tp,net)
+    for idx,(ch,y,sw_pin) in enumerate((("L",y_l,"C1"),("R",y_r,"C2"))):
         base=510+idx*10; buf=sheet.add_component(_buffer(f"U{501+idx}",ch,Point(315.0,y)))
         bias=sheet.add_component(resistor(f"R{base}",f"{INPUT_BIAS_RESISTOR_OHM:g}",Point(278.0,y+25.0),tolerance="1%",function=f"{ch} switch-open input bias",rotation=90.0))
         out_r=sheet.add_component(resistor(f"R{base+1}",f"{DIRECT_SOURCE_ISOLATION_OHM:g}",Point(365.0,y),tolerance="1%",function=f"{ch} mode-buffer output isolation"))
-        route_x=262.0 if ch=="L" else 272.0; sheet.connect_pins_manhattan(sw,sw_pin,buf,"IN",via_x=route_x)
+        sheet.connect_pin_to_net(
+            buf, "IN", PAD_TO_NET[sw_pin], stub_dx=-12.70
+        )
         bias_pin=pin_position(bias,"1"); buffer_input=pin_position(buf,"IN")
         sheet.connect_points(bias_pin,Point(buffer_input.x,bias_pin.y)); sheet.connect_points(Point(buffer_input.x,bias_pin.y),buffer_input)
-        sheet.connect_pin_to_net(bias,"2","0VA",stub_dy=6.0); sheet.connect_pin_to_net(buf,"+V","+17V",stub_dy=6.0); sheet.connect_pin_to_net(buf,"-V","-17V",stub_dy=-6.0)
+        sheet.connect_pin_to_net(bias,"2","0VA",stub_dy=-6.0); sheet.connect_pin_to_net(buf,"+V","+17V",stub_dy=6.0); sheet.connect_pin_to_net(buf,"-V","-17V",stub_dy=-6.0)
         fbin=pin_position(buf,"IN-"); fbout=pin_position(buf,"OUT"); corner=Point(fbin.x,fbout.y)
         sheet.connect_points(fbout,corner); sheet.connect_points(corner,fbin); sheet.connect_pins(buf,"OUT",out_r,"1")
         sheet.connect_pin_to_net(out_r,"2",f"MODE_{ch}",stub_dx=12.0)
