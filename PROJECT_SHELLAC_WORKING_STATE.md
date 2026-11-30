@@ -1,3 +1,30 @@
+## S35B-R02 TE FOOTPRINT CANDIDATE CHECKPOINT
+
+The TE MRJE3404 P18 fifteen-terminal candidate is now retained
+as a tracked non-production footprint source asset.
+
+Original candidate SHA-256:
+9F2CC841DE1A2692A9C461B72E5B1F9A55199A3C690BCD21078D5CCBED8913B3
+
+Three targeted provenance, terminal-population and
+non-installation tests passed.
+
+This candidate is NOT installed on the production PCB.
+Housing angular registration, terminal-to-net mapping,
+native KiCad DRC and manufacturing tolerances remain OPEN.
+
+R02 regression baseline: 785 passed, 4 failed.
+Those four failures concern the obsolete SR-040 four-hole
+220 x 140 mm mounting authority.
+
+Selected lower carrier and seven-control implementation
+remain in progress.
+
+Final routing, layout freeze, BOM freeze and manufacturing
+release remain HELD.
+
+---
+
 ## S35B-R02 REGRESSION MIGRATION CHECKPOINT — 2026-11-30
 
 Status: IMPLEMENTATION IN PROGRESS; NOT FOR FABRICATION.
