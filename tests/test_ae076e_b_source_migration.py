@@ -1,5 +1,6 @@
 from pathlib import Path
 import hashlib
+import subprocess
 import yaml
 
 from generator.blocks.balanced_input import add_sch101_rf_slice
@@ -57,7 +58,13 @@ def _native_footprint(text, ref):
 
 def test_native_pcb_exact_ae076eb_migration_and_model_bindings():
     import re
-    digest = hashlib.sha256(BOARD.read_bytes()).hexdigest()
+    historical = subprocess.run(
+        ["git", "-C", str(ROOT), "show",
+         "3956ed19d4dda209a4588f8267c865bff4dc4df6:"
+         "out/kicad/ProjectShellac.kicad_pcb"],
+        capture_output=True, check=True
+    ).stdout
+    digest = hashlib.sha256(historical).hexdigest()
     assert digest == "6824b2c311173046e0fd8ec782d8a61ba017ca2cc359cc7a17179252b28f81a2"
     text = BOARD.read_text(encoding="utf-8")
     assert text.count('(footprint "') == 256

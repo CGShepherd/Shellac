@@ -54,10 +54,10 @@ def test_implemented_vs_selected_next_mute_rumble_are_explicitly_different():
     assert m['mechanical_selected_next']['main_pcb']['implemented'] is False
     assert m['mechanical_selected_next']['pcb_supports']['height_frozen'] is False
     assert m['mechanical_selected_next']['h802_candidate_implemented'] is False
-    assert all(x.mpn == '7201SYCBE' for x in CONTROLS[-2:])
+    assert all(x.mpn == 'UB226SKG03N-5C' for x in CONTROLS[-2:])
     bom = read_yaml('config/bom/shellac_bom.yaml')
     for k in ('BOM-CTRL-MUTE','BOM-CTRL-RUMBLE'):
-        assert next(x['mpn'] for x in bom['items'] if x['id'] == k) == '7201SYCBE'
+        assert next(x['mpn'] for x in bom['items'] if x['id'] == k) == 'UB226SKG03N-5C'
     hold = read_yaml('config/release/ae071_prerouting_hold.yaml')
     assert hold['routing_blockers'][0]['id'] == 'AE071-B03'
     assert hold['routing_blockers'][0]['aluminium_carrier_selected'] is False

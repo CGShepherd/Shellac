@@ -38,8 +38,8 @@ def test_matrix_and_toggle_authority():
     assert CONTROLS[4].positions == ("DUAL LEFT","STEREO","L+R MONO","DUAL RIGHT")
     assert CONTROLS[5].positions == ("BYPASS","IN")
     assert CONTROLS[6].positions == ("RUN","MUTE")
-    assert CONTROLS[5].mpn == CONTROLS[6].mpn == TOGGLE_MPN == "7201SYCBE"
-    assert all("1/4-40" in c.mounting for c in CONTROLS[5:])
+    assert CONTROLS[5].mpn == CONTROLS[6].mpn == TOGGLE_MPN == "UB226SKG03N-5C"
+    assert all("without local raisers" in c.mounting for c in CONTROLS[5:])
 
 def test_rail_indicators_follow_17v_authority():
     assert [i.rail for i in INDICATORS] == ["+17V","-17V"]
@@ -50,8 +50,8 @@ def test_rail_indicators_follow_17v_authority():
 
 def test_ae059_sw905_selected_mechanical_mute_contract():
     mute = next(control for control in CONTROLS if control.identifier == "SW905")
-    assert mute.control_type == "DPDT toggle"
-    assert mute.mpn == "7201SYCBE"
+    assert mute.control_type == "DPDT latching pushbutton"
+    assert mute.mpn == "UB226SKG03N-5C"
     desc = mute.electrical_function.lower()
     assert "that1646" in desc
     assert "0va" in desc

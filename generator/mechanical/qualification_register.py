@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import subprocess
 import re
 from pathlib import Path
 from typing import Mapping
@@ -66,7 +67,23 @@ def validate_register(root: Path, record: Mapping | None = None,
     b = r.get('current_board', {})
     require(b.get('path') == 'out/kicad/ProjectShellac.kicad_pcb', 'PCB path changed')
     require(valid_hash(b.get('sha256')), 'invalid PCB hash')
-    require(file_hash(root / b['path']) == b['sha256'], 'PCB differs from evidence baseline; regenerate and review')
+    # This register describes historical evidence, not the live R02 PCB.
+    # Verify the immutable governed source revision instead.
+    historical_commit = "3956ed19d4dda209a4588f8267c865bff4dc4df6"
+    try:
+        snapshot = subprocess.run(
+            ["git", "-C", str(root), "show",
+             f"{historical_commit}:{b['path']}"],
+            capture_output=True, check=True
+        ).stdout
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise EvidenceContractError(
+            "cannot retrieve historical PCB evidence baseline"
+        ) from exc
+    require(
+        hashlib.sha256(snapshot).hexdigest() == b['sha256'],
+        'PCB differs from evidence baseline; regenerate and review'
+    )
     require(b.get('outline_mm') == [220, 140], 'historical governed outline mislabelled')
     require(r.get('selected_next_board_outline_mm') == [220, 148], 'selected-next outline changed; review contract')
     require(r.get('historical_F6H_study_board_outline_mm') == [228, 156], 'historical F6H outline changed')

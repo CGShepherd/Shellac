@@ -21,7 +21,7 @@ def test_f4c_selected_matrix_is_coherent_in_all_live_models():
     assert TE_MRJE3404 in CURRENT_ROTARY_EVIDENCE
     assert CK_A30403RNCB not in CURRENT_ROTARY_EVIDENCE
     assert ROTARY_PLATFORM_AUTHORITY["matrix_mpn"] == "MRJE3404"
-    assert all(c.mpn == "7201SYCBE" for c in CONTROLS[-2:])
+    assert all(c.mpn == "UB226SKG03N-5C" for c in CONTROLS[-2:])
 
 def test_f4c_no_unintended_release_or_native_change():
     idx = load("config/decisions/current_decision_index.yaml")
