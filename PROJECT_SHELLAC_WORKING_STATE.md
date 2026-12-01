@@ -1,4 +1,112 @@
-## CURRENT — S35B-R02 PH03-CI local acceptance (1 December 2026)
+## CURRENT — S35B-R02 PH03 native mechanical screen (1 December 2026)
+
+**Classification:** accepted native development screening evidence;
+absolute physical registration and integrated mechanical qualification OPEN.
+NOT FOR FABRICATION.
+
+- Source checkpoint: `a2a093b6608e6152cd23090747cc3cf2426eb448`,
+  branch `feature/s35b-r02-seven-control-implementation`.
+- PH03-CI CLOSED: independent GitHub Actions run `46698774024`,
+  job `142826101571`, exact source checkpoint verified.
+  Full Git history checkout confirmed; generator compilation PASS.
+  Linux regression 812 passed / four known mechanical failures,
+  49.82 seconds. Exact failure identities match Windows.
+  No unexpected failures; no further CI correction required.
+  Overall GitHub conclusion remains failure until the genuine
+  mechanical authority issues are resolved.
+- PH03 native screen accepted after successful local FreeCAD 1.1.4
+  execution. Evidence relative to the established reports root:
+  `S35B_R02_PH03_NATIVE_SCREEN_20261201T172918543570Z/PH03_SCREEN_REPORT.json`.
+  SHA-256 `6F023ABBFD574ED70F62E30DD17D9B698801CF44F983B91241AF1BD18F12D1D3`.
+- All ten retained report/PCB/assembly input hashes and five original
+  manufacturer STEP identities authenticated by the local transaction.
+  Native topology and original P21 rotary interference reproduced.
+- PH02-V5 shadow remains the selected development PCB, SHA-256
+  `534D5736EE634337FF7FE15E056CD00C316DBCB57C210B124077570B46692501`.
+  Production PCB unchanged, SHA-256
+  `063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B`.
+- TE numbered correspondence: all 15 P19 source-labelled terminal
+  coordinates match PH02-V5 installed XY coordinates at 0 degrees,
+  without reflection, to numerical precision. Seven alternative
+  mirror/quadrant transformations rejected. Retain candidate rotation
+  and terminal mapping. Physical enclosure handedness and actual
+  antirotation engagement remain OPEN.
+- NR01-2A and NR01-2C have matching native geometry and screening
+  results. Original P21 9 mm aperture interference reproduced at
+  84.64262 cubic mm per rotary. Manufacturer AT3009 knob diameter
+  12 mm, retaining flange diameter 16 mm.
+- Select 13 mm rotary aperture for development, not fabrication.
+  Nominal radial knob clearance 0.5 mm and flange retention 1.5 mm.
+  Four screened axial offsets (-2,-1.5,-1,-0.5 mm relative to P21)
+  give zero nominal cover interference at this diameter.
+  Preferred diagnostic offset -1 mm: axial translation 28.0922 mm,
+  flange-to-cover gap 1.452312 mm, terminal protrusion 1.402 mm,
+  main rear housing gap 1.399 mm. Actual bracket seating and
+  retention travel must determine final axial position.
+- UB226: retain 16.5 mm square candidate aperture. All eight tested
+  axial offsets returned zero nominal cover interference.
+  Actual seating and alternate-action cap travel remain OPEN.
+  Manufacturer total actuator travel 2.3 mm; assess latched and
+  fully depressed positions relative to outer panel.
+- Support screen uses actual PH02 pad data but circumscribed pad
+  envelopes and provisional P21 XY sites; not exact copper DFM.
+  Nominal conservative gaps from proposed 10 mm voids (mm):
+  MHTE1 3.9634; MHTE2 2.2387; MHTE3 1.6650;
+  MH1 -0.0268; MH2 5.3568; MH3 10.8826; MH4 2.2070;
+  ADD_A 4.1719; ADD_B 7.0617.
+  MH1 limiting H101 pad 3; MHTE3 limiting U401.
+  At provisional 0.25 mm radial displacement, MH1 -0.2768 mm
+  and MHTE3 1.4150 mm. Seven other candidate sites exceed 1.5 mm.
+  Do not infer a true copper conflict solely from circumscribed
+  envelopes. Verify actual support centres and exact pad geometry
+  before authorising relocation.
+- Retain independent TE spider candidate at lower elevation
+  27.1 mm, upper elevation 28.6 mm, PCB B.Cu elevation 17.6 mm,
+  upper spacer/shim stack 9.5 mm and lower supports 16 mm nominal.
+  Nut-top elevation 31.1 mm; lid underside 31.852512 mm;
+  nominal gap 0.752512 mm. Sensitivity after 0.25 mm stack
+  increase is 0.502512 mm.
+- At retained spider elevation, identified native flat overlap
+  only 0.070 mm. Raising spider to 27.5 mm gives maximum lower
+  flat overlap 0.315 mm but cover clearance only 0.352512 mm.
+  At 28 mm and above, selected retainer envelope intersects cover.
+  Raising spider alone is therefore not accepted as the solution.
+  Reconcile previous physical bare-switch bushing measurements
+  with fused OEM model and actual clamping hardware.
+- Retain all seven control centres, 220 x 148 mm board,
+  H802 position, six-support architecture and three-column
+  TE spider. No footprint geometry, source PCB, routing,
+  generator, BOM or historical mechanical authority changed.
+- NKK absolute numbering remains OPEN. NR01 has no physical
+  terminal numbers; manufacturer position-1 actuator and part
+  number side supply potential physical witnesses. UB226 COM/NO/NC
+  markings and fixed-body asymmetry supply potential witnesses.
+  Reject ambiguous transformations; do not equate terminal
+  population fit with proven electrical labelling.
+- PH03 native screen did not construct a new populated assembly.
+  Nominal aperture success does not establish tolerance-inclusive
+  clearance, seating, service access or manufacturability.
+  Screening assumptions 0.25 mm displacement and 0.5 mm minimum
+  protrusion are not released manufacturing limits.
+- All four release permissions remain false:
+  final_routing, layout_freeze, bom_freeze, manufacturing_release.
+
+**ONE next substantive engineering transaction:** authenticate this
+checkpoint and the PH03 report, resolve manufacturer load-bearing
+seating datums and fixed-body numbering witnesses, verify actual
+support XY and exact pad/courtyard clearances at MH1/MHTE3, reconcile
+TE physical bushing engagement, and construct the native integrated
+assembly using the actual PH02-V5 development PCB. Apply the retained
+13 mm rotary and 16.5 mm UB226 aperture candidates. Include actuator
+travel, tolerance stack, connector/harness and service access checks.
+If additional physical evidence is indispensable, request only the
+minimum consolidated measurements; do not repeat the accepted
+aperture sweep, TE numerical registration, switch selection or
+previous native terminal geometry studies. No production promotion.
+
+---
+
+## HISTORICAL — S35B-R02 PH03-CI local acceptance (1 December 2026)
 
 **Classification:** CI reproducibility correction; mechanical qualification
 and production integration HELD. NOT FOR FABRICATION.
