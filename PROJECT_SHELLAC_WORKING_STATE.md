@@ -1,4 +1,52 @@
-## CURRENT — S35B-R02 PH01 / PH02-V5 qualified shadow checkpoint (1 December 2026)
+## CURRENT — S35B-R02 PH03-CI local acceptance (1 December 2026)
+
+**Classification:** CI reproducibility correction; mechanical qualification
+and production integration HELD. NOT FOR FABRICATION.
+
+- Source baseline: `188c50e1d78d623f309d99abe58d69bc03d37b28`.
+- Branch: `feature/s35b-r02-seven-control-implementation`.
+- Prior GitHub Actions run `46684977277`, job `142776350257`:
+  independently reviewed result 803 passed / 13 failed.
+- Failure classification: seven shallow-history evidence retrieval
+  failures, two platform-dependent TE development-footprint hash
+  failures, four known mechanical authority failures.
+- CI checkout now requests full Git history (`fetch-depth: 0`).
+- Both immutable TE footprint candidates have explicit LF checkout
+  policy. Historical P18 SHA-256 remains
+  `9f2cc841de1a2692a9c461b72e5b1f9a55199a3c690bcd21078d5ccbed8913b3`.
+- Development footprint canonical SHA-256 remains
+  `999421f6605f8b228cfb8c81895402827692589c4461080780d023763a6ce1f0`.
+  Canonical Git blob remains `e66a2d2a9822909a0e92ed535a36a5aa26516ccf`.
+  Earlier Windows CRLF hash remains historical provenance.
+- Two regression hash assertions corrected to the canonical development
+  identity. No electrical, geometric or mechanical assertion relaxed.
+- V1 transaction rejected three historical P18 identity failures
+  and restored its edits. V2 independently reproduced the P18 CRLF
+  discrepancy and corrected both checkout policies.
+- User-reported V2 full Windows regression: 812 passed / four failed,
+  43.08 seconds. All four failures match the previously recorded
+  historical mechanical authority inconsistency.
+- No footprint Git blob, production PCB, electrical design, generator,
+  historical frozen authority or release permission changed.
+- Production PCB SHA-256 remains
+  `063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B`.
+- PH01/PH02-V5 authenticated evidence and shadow PCB identities remain
+  unchanged; see the historical checkpoint immediately below.
+- Remote Linux regression parity must be independently verified after
+  publication. A successful CI correction is not a mechanical pass.
+- All four release permissions remain false:
+  final_routing, layout_freeze, bom_freeze, manufacturing_release.
+
+**ONE next transaction:** after confirming Linux CI parity, undertake PH03
+absolute numbered registration and integrated mechanical qualification
+using the authenticated PH02-V5 shadow PCB and retained manufacturer
+evidence. Preserve all seven switch centres and accepted TE geometry.
+Resolve the four mechanical regression failures only through controlled
+mechanical authority supersession.
+
+---
+
+## HISTORICAL — S35B-R02 PH01 / PH02-V5 qualified shadow checkpoint (1 December 2026)
 
 **Status:** seven-control physical schematic implemented; PH01 nominal geometry and PH02-V5 shadow electrical/native roundtrip qualified. Absolute angular registration, production integration and fabrication remain HELD. This is a non-authoritative documentation checkpoint, not design promotion.
 

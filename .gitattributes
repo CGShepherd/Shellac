@@ -25,3 +25,7 @@ mechanical/mcad/models/C_Rect_L7.2mm_W5.0mm_P5.00mm.step -text -eol -diff
 # AE-076F4B: preserve original SHA-256-pinned JSON evidence bytes.
 docs/design_pack/evidence/AE-076F4B_Corrected_Native_Screen.json -text -eol whitespace=cr-at-eol
 docs/design_pack/evidence/AE-076F4B_NKK_Flange_Stack_Probe.json -text -eol whitespace=cr-at-eol
+
+# R02: deterministic development footprint bytes.
+generator/footprints/candidates/TE_MRJE3404_R02_130PAD_DEV_NONFAB.kicad_mod text eol=lf
+generator/footprints/candidates/TE_MRJE3404_P18_CANDIDATE.kicad_mod text eol=lf

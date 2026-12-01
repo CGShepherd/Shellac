@@ -10,7 +10,7 @@ from generator.model.te_mrje3404_terminal_map import PAD_NAMES, PAD_TO_NET
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB = "ProjectShellac:TE_MRJE3404_3P4T_Physical"
-SHA = "65b97acc962681e6ad04c053cc19065a0692caf43f14a99f65ec8577569d0f21"
+SHA = "999421f6605f8b228cfb8c81895402827692589c4461080780d023763a6ce1f0"
 
 
 def test_physical_symbol_exactly_fifteen_pad_identifiers():

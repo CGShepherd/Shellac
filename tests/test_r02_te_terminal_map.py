@@ -11,7 +11,7 @@ from generator.model.mode_matrix import MODE_TABLE
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGINAL_SHA = '9f2cc841de1a2692a9c461b72e5b1f9a55199a3c690bcd21078d5ccbed8913b3'
-DEV_SHA = '65b97acc962681e6ad04c053cc19065a0692caf43f14a99f65ec8577569d0f21'
+DEV_SHA = '999421f6605f8b228cfb8c81895402827692589c4461080780d023763a6ce1f0'
 
 
 def candidates():
