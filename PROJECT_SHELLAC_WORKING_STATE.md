@@ -1,4 +1,65 @@
-## CURRENT — S35B-R02 PH04 V2 symmetrical four-post native screen (1 December 2026)
+## CURRENT — S35B-R02 PH05 V4 eight-support selection (2 December 2026)
+
+**Classification:** user-accepted selected-next eight-support architecture;
+nominal native support-envelope screen accepted, integrated qualification OPEN.
+NOT FOR FABRICATION.
+
+- Source baseline: `a1a932775007345c34c5f8b538b007b3ef58e46f`, branch `feature/s35b-r02-seven-control-implementation`.
+- User requires lateral symmetry; accepted Option 2 after PH05 V4 native
+  comparison. Retain four original PCB-only supports MH1 (25,28),
+  MH2 (235,28), MH3 (235,152), MH4 (25,152) and four added supports
+  ADD_A (100,89), ADD_C (160,89), ADD_B (103,160), ADD_D (157,160),
+  all in KiCad XY mm. Eight independent PCB supports, 16 mm nominal,
+  symmetry about X=130. Added passage diameter 3.4 mm development only.
+- Retain PH04 selected four-post TE spider, P1 (113,89), P2 (147,89),
+  P3 (113,153), P4 (147,153), independent load path, 1.5 mm plate,
+  Z=27.1 to 28.6 mm, 25 mm columns and 2.1 mm upper stack.
+  Retain all seven control centres, H802, 220 x 148 mm PCB, 13 mm
+  rotary and 16.5 mm UB226 apertures; no architecture reopening absent
+  contradictory evidence.
+- Option 2 ten raw intersections are exact duplicate representations of
+  MH1-MH4 and ADD_B bodies/heads; zero other reported intersections.
+  Option 3 twelve raw intersections include same ten duplicates plus
+  ADD_A body 1.528531 mm3 and head 0.351059 mm3 against modelled components.
+  Reject Option 3; close standalone support-coordinate selection.
+- Native assembly from authenticated PH04 V2, original unmodified PH02-V5
+  substrate independently registered; 197 partial component solids.
+  Native overlays are diagnostics, not actual revised carrier assemblies.
+  No assertion of stiffness, tolerance, unmodelled connector or complete
+  hardware clearance. MH1/H101 remains OPEN.
+- V1-V3 stopped on hash transcription, substrate identity and native save
+  errors respectively; V4 completed with local staging and verified copy.
+- Evidence directory relative to established reports root: `S35B_R02_PH05_NATIVE_INTERFACE_V4_20261202T115404042836Z`.
+  Local checkpoint authenticated complete manifest and all seven files.
+  PH05_MANIFEST.json SHA-256: `65F458C703B631C5877717ABFEA4CA0559183012BEC210EBB088C4C1A09421F3`.
+  - `PH05_CONFIG.json` SHA-256 `1831DEBB80C6C81970A9C916B7488B9446B06ED2AE759D77BDCFB02E8364EA2D`.
+  - `PH05_FREECAD.log` SHA-256 `E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855`.
+  - `PH05_NATIVE_RESULTS.json` SHA-256 `03564DCE800644B47BFC26A88E0EF8CA8248F693DFBFE26E88E8B40F55401621`.
+  - `option2_SUPPORT_OVERLAY.FCStd` SHA-256 `E3FC186E78A26978D01D2FC1052781D377481D938DD85285254AC6EA58E2E2A0`.
+  - `option2_SUPPORT_OVERLAY.step` SHA-256 `B21387B2BFFF1010178DB545FF03F1D2D2BF482E1912CF9B65B503DFD5CA9A45`.
+  - `option3_SUPPORT_OVERLAY.FCStd` SHA-256 `61552FF2F5E47BAA4EBF072A2FD62768990491BE0AFDB8D2C641843136B54D5E`.
+  - `option3_SUPPORT_OVERLAY.step` SHA-256 `BC64551F526B1DBB7B6AA7A708F9E5C88ECB4CA6F25AF22485A0BA7CD0C4D21B`.
+
+- Production PCB unchanged: `063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B`.
+- PH02-V5 remains development PCB; no source/PCB/generator/BOM/mechanical
+  authority supersession. Four historical mechanical regression failures
+  remain open; PH03-CI CLOSED. No new regression or CI pass claimed.
+- All four release permissions remain false: final_routing, layout_freeze,
+  bom_freeze, manufacturing_release.
+
+**ONE next substantive engineering transaction:** integrated carrier and
+interface qualification with selected eight supports and four TE columns.
+Resolve NKK numbered orientation/load-bearing seating, UB226 cap/latched
+seating, MH1/H101 actual mated clearance, TE physical retention, carrier
+and fastener detailing, tolerance/coplanarity/stiffness, connectors,
+harnesses, assembly/service access and isolation. Recover original physical
+measurements before requesting additional measurements. Do not repeat
+support-coordinate optimisation, PH03-CI or PH04 architecture studies.
+No production promotion or manufacturing release.
+
+---
+
+## HISTORICAL — S35B-R02 PH04 V2 symmetrical four-post native screen (1 December 2026)
 
 **Classification:** accepted native development screening; four-post
 spider architecture selected; integrated physical qualification OPEN.
