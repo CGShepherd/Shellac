@@ -1,4 +1,114 @@
-## CURRENT — S35B-R02 PH03 native mechanical screen (1 December 2026)
+## CURRENT — S35B-R02 PH04 V2 symmetrical four-post native screen (1 December 2026)
+
+**Classification:** accepted native development screening; four-post
+spider architecture selected; integrated physical qualification OPEN.
+NOT FOR FABRICATION.
+
+- Source baseline: `409fe5d427e022175d3ef65cf73b5c245018a1a9`,
+  branch `feature/s35b-r02-seven-control-implementation`.
+- User approved the symmetrical four-post spider after a bounded
+  three-post symmetry investigation found no suitable local centreline
+  support position without other design changes.
+- Four-post architecture and nominal coordinates are selected.
+  Close the standalone spider architecture investigation.
+  Historical asymmetric three-post geometry is fallback only;
+  do not develop it in parallel or reopen without contradictory evidence.
+- Retain TE shaft centre (130,118) mm, all seven control centres,
+  H802 position and the 220 x 148 mm PCB.
+- Four independent column sites in KiCad XY (mm):
+  P1 (113,89), P2 (147,89), P3 (113,153), P4 (147,153).
+  Rectangular support pattern 34 x 64 mm; symmetry about X=130 mm.
+- Selected spider: 1.5 mm aluminium, four 8 mm arms,
+  18 mm hub, 12 mm end lands, double-D mounting candidate,
+  lower elevation 27.1 mm, upper elevation 28.6 mm.
+- Independent column concept: 25 mm body, 5.5 mm across flats,
+  2.1 mm upper spacer stack, 8 mm PCB passage, 10 mm copper void.
+  PCB not clamped by the TE columns. Nominal radial passage
+  clearance 0.824574 mm. Actual fasteners and tolerances OPEN.
+- Retain six independent 16 mm nominal PCB-only supports.
+  MH1-MH4 retained at actual native coordinates.
+  Revised provisional ADD_A (110,101), ADD_B (103,160) mm
+  avoid the selected four-column pattern. Minimum column-to-
+  added-support site separation exceeds 12 mm.
+- Exact primitive pad-shape clearances after provisional 0.25 mm
+  radial allowance, P1-P4 respectively: 2.7787, 3.2530,
+  2.9862, 6.7073 mm. Conservative courtyard AABB clearances:
+  3.0597, 3.6625, 3.7106, 4.6300 mm.
+  All four selected sites PASS the development screen.
+- MH1 remains OPEN: H101 exact pad clearance 1.5477 mm,
+  conservative courtyard clearance 1.2215 mm after allowance.
+  Do not infer physical interference from AABB alone.
+- PH04 V1 stopped on a mistaken 1.6 mm substrate expectation.
+  V2 authenticated and reused the successful V1 STEP exports.
+  Native KiCad substrate is 1.510 mm; nominal finished PCB
+  remains 1.600 mm. Installed substrate Z=16.045 to 17.555 mm.
+  Six independent NPTH witnesses verify registration.
+- Native FreeCAD 1.1.4 screen PASS: zero spider intersections
+  with other controls, native board, uncut case, modelled
+  components and six PCB supports.
+- Imported 197 populated component solids; unmodelled components,
+  actual connectors and mated harnesses remain unqualified.
+- Actual Metcase lid identified and cut successfully for all
+  seven controls. Retain 13 mm rotary and 16.5 mm UB226 apertures.
+  Rotary -1 mm offset remains diagnostic, not seating authority.
+- Each of the four NR01 controls retains a 0.140972 mm3 native
+  board intersection requiring precise seating/contact review.
+  Carrier proxy vs case overlap 0.008696 mm3 remains OPEN.
+- UB226 diagnostic travel 0 to 2.3 mm gave zero sampled
+  cap-to-lid and cap-to-spider intersections.
+  Nominal outer-panel protrusion 3.143888 mm at rest,
+  0.843888 mm at maximum diagnostic depression.
+  Physical cap identity, latched position and seating OPEN.
+- TE nominal retainer clearance 0.752512 mm, reducing to
+  0.502512 mm after provisional 0.25 mm stack allowance.
+  Upper screw-head clearance after allowance 1.002512 mm.
+  Retained P21 user-measured flat-start elevation 27 mm.
+  Fused OEM geometry cannot establish physical clamping;
+  actual shoulder, O-ring, hardware and torque remain OPEN.
+  Do not treat inferred physical dimensions as authenticated
+  measurements without recovering the original evidence.
+- Actual carrier detailing, stiffness, support coplanarity,
+  hardware procurement, thread engagement, tolerance stack,
+  connector/harness service access and electrical isolation OPEN.
+- Evidence directory relative to established reports root:
+  `S35B_R02_PH04_FOUR_POST_NATIVE_V2_20261201T201619212181Z`.
+- Authenticated SHA-256 identities:
+  - PH04_REPORT.json:
+    F3F182A079EA17B2A4F92A2A8210A6C66CF99821167FAB4E1D69637DF0B9BACF
+  - PH04_MANIFEST.json:
+    AA761E69F967A3262C3080E019B67A214161083C334C86611BEB86D9C4DB86B9
+  - PH04_NATIVE_RESULTS.json:
+    B6A957A6BDC5684390AC0D39079B326DCA8ED0830A628A00995F7AF394061D3E
+  - PH04_FOUR_POST_DEVELOPMENT.FCStd:
+    5CCE7F1EE55E5FA78A86C06140A0D01821E4E5A31F5D8A32D65FC5558F1E96F3
+  - PH04_FOUR_POST_DEVELOPMENT.step:
+    D62545D34BB29B6478953304A2D3EF2B741E50CDCE7036B1C77CFDAB5CE22800
+- Production PCB unchanged:
+  063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B.
+- PH02-V5 shadow PCB remains the authenticated development input:
+  534D5736EE634337FF7FE15E056CD00C316DBCB57C210B124077570B46692501.
+- PH03-CI remains CLOSED. Four historical mechanical regression
+  failures remain unresolved; supersede authority only following
+  controlled qualification. No tests relaxed or disabled.
+- No production PCB, schematic, generator, BOM, historical
+  mechanical authority or release permission changed.
+- All four release permissions remain false:
+  final_routing, layout_freeze, bom_freeze, manufacturing_release.
+
+**ONE next substantive engineering transaction:** complete integrated
+mechanical interface qualification using the accepted PH04 V2 native
+assembly. Resolve actual NKK numbered orientation and seating,
+MH1/H101 clearance, UB226 seating/cap access, physical TE retaining
+hardware, carrier detailing, fasteners and tolerances, connectors,
+mated harnesses and service/installation access. Preserve the selected
+four-post spider architecture unless genuine contradictory evidence
+requires a local correction. Do not repeat PH03/PH04 screening,
+aperture optimisation, TE terminal geometry or CI remediation.
+Complete mechanical authority supersession only after acceptance.
+
+---
+
+## HISTORICAL — S35B-R02 PH03 native mechanical screen (1 December 2026)
 
 **Classification:** accepted native development screening evidence;
 absolute physical registration and integrated mechanical qualification OPEN.
