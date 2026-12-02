@@ -1,4 +1,60 @@
-## CURRENT — S35B-R02 PH05 V4 eight-support selection (2 December 2026)
+## CURRENT — S35B-R02 PH05B integrated nominal screen (2 December 2026)
+
+**Classification:** user-accepted integrated nominal development screen;
+physical qualification OPEN. NOT FOR FABRICATION.
+
+- Source baseline `440dabbd4fcc85008a6ab99101645d9e4bc984bc`, branch `feature/s35b-r02-seven-control-implementation`.
+- Retain Option 2 eight PCB supports: MH1 (25,28), MH2 (235,28),
+  MH3 (235,152), MH4 (25,152), ADD_A (100,89), ADD_C (160,89),
+  ADD_B (103,160), ADD_D (157,160), 16 mm nominal. Four independent
+  TE columns P1 (113,89), P2 (147,89), P3 (113,153), P4 (147,153),
+  25 mm nominal; spider Z27.1–28.6 mm retained. All coordinates KiCad mm.
+  Retain H802, seven control centres, 220 x 148 PCB, 13 mm rotary and
+  16.5 mm UB226 apertures. Do not reopen architecture without contradiction.
+- Native integrated assembly replaces historical support proxies; twelve
+  mounting locations, carrier 240 x 199 x 1.5 mm, reinforcement
+  230 x 199 x 2 mm, candidate 1.5 mm countersink depth. Rail fit,
+  hardware procurement and stiffness not qualified.
+- NKK recovered bearing datum: local Y -9.992 mm, flange +2.308 mm;
+  corrected nominal translation 27.592 mm, bearing Z17.6 mm,
+  flange gap 1.952512 mm. Physical seating/numbered orientation OPEN.
+- Nine raw intersections: four NKK/substrate 0.143368 mm3 each;
+  fused TE/spider 97.066059, TE/nut 15.713829, TE/washer 14.040166 mm3
+  unchanged from PH04, not proof of physical interference or retention;
+  carrier/case 0.008696 mm3 unchanged, rail fit OPEN;
+  partial populated components/substrate 158.657882 mm3 unclassified.
+  Zero reported hardware/component hits against 197 represented solids;
+  missing models and mated connectors not qualified.
+- Lid-removal candidate count zero, samples empty: analysis did NOT run.
+  Recover authenticated PH04 lid index 38 (42-solid source), independently
+  cross-check geometry and apertured-lid identity before motion analysis.
+- Evidence directory `S35B_R02_PH05B_INTEGRATED_20261202T165843290019Z` under established reports root.
+  PH05_MANIFEST.json SHA-256 `F16AADB3A42629CE822DA0DBD1A40CB2701BAE5CF87EDDC291C4DC456F72BB25` (locally computed).
+  - `PH05_CONFIG.json` SHA-256 `FC1888A6ADF5F14780D913A373770C805D721EFF541E379753DD1697411118B1`.
+  - `PH05_FREECAD.log` SHA-256 `E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855`.
+  - `PH05_NATIVE_RESULTS.json` SHA-256 `553025B03C00B1108672E7AA728D6B08E4A8AE31292BA3CF462508609684B716`.
+  - `option2_INTEGRATED_ASSEMBLY.FCStd` SHA-256 `8D36C4A054A80CF9A20A33A3BCD862397B89AB8D88C89BC3A029255CFE6AA383`.
+  - `option2_INTEGRATED_ASSEMBLY.step` SHA-256 `566110894B1F48241A0DE4BDE763369A2B402E96CEF8DDA51B1EBAAA23AAAA4E`.
+
+- Production PCB unchanged `063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B`. PH02-V5 development only.
+- CI workflow 46878743810 failed regression stage at source baseline;
+  exact failure identities not verified. Four historical mechanical
+  authority failures remain OPEN; PH03-CI CLOSED, no new CI pass claimed.
+- All four release permissions false: final_routing, layout_freeze,
+  bom_freeze, manufacturing_release. No production promotion or merge.
+
+**ONE next substantive engineering transaction:** PH05C integrated physical
+interface discrimination: isolate NKK substrate intersections by solid and
+terminal geometry; classify populated substrate contact; quantify carrier
+rail clearance and lid removal using authenticated lid; recover exact
+mated connector models and physical measurements; assess UB226 seating,
+TE retention, fasteners, tolerances/coplanarity/stiffness, harness service
+and isolation. Explicitly retain unqualified items where evidence absent.
+Do not repeat PH03-CI, support downselect or spider architecture screening.
+
+---
+
+## HISTORICAL — S35B-R02 PH05 V4 eight-support selection (2 December 2026)
 
 **Classification:** user-accepted selected-next eight-support architecture;
 nominal native support-envelope screen accepted, integrated qualification OPEN.
