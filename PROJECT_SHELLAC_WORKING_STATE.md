@@ -1,4 +1,100 @@
-## CURRENT — S35B-R02 PH05B integrated nominal screen (2 December 2026)
+## CURRENT — S35B-R02 PH05C integrated native interface discrimination (2 December 2026)
+
+**Classification:** accepted analytical evidence; physical qualification OPEN.
+NOT FOR FABRICATION. PH05C analytical investigation CLOSED; no physical design release.
+
+- Source baseline `2684e282820ffab8181860a86eeef4670743691e`, branch `feature/s35b-r02-seven-control-implementation`.
+- Retain Option 2 eight PCB supports, four independent TE columns/spider,
+  all seven control centres, H802, 220 x 148 mm PCB, carrier 240 x 199 x
+  1.5 mm and reinforcement 230 x 199 x 2 mm, existing candidate apertures
+  (13 mm rotary, 16.5 mm UB226). No architecture reopening absent contradiction.
+- PH05C V1 completed seven sections; V2 retained seven and added two;
+  V3 retained all nine and completed the three lid-dependent sections.
+  V3 return code 0, 12/12 sections, no section/fatal errors. Native execution
+  success is not mechanical qualification. All nine PH05B raw hits reproduced.
+- NKK residual 0.143368 mm3 per switch confined to four unnumbered mounting
+  features (0.035842 mm3 each); six numbered contact sites clear at nominal.
+  Existing 1.0 mm holes: first zero-volume sampled relief 1.35 mm at all
+  four switches; 1.30 mm still 0.000244 mm3. Retain bearing translation
+  27.592 mm. Do not authorise a drill change before confirming tab function,
+  finished hole tolerance and 3.5 x 1.5 mm land geometry; 1.35 mm leaves
+  only 0.075 mm nominal narrow-side land. Absolute numbered orientation OPEN.
+- All populated substrate overlap 158.657882 mm3 belongs to one of 197
+  represented solids (index 58); other 196 clear. Exact H901 source model
+  `mechanical/mcad/models/Molex_0039299063_5566-06A2.stp`, Git blob `3189e8a0e606754ef6d2d259534880c25e4e732c`, SHA-256 `40CD349DCD35A3AA04844D09E13F92A40D90F1A664E1AD8BAEC2CD010259E87A`;
+  1119.524711 mm3 common / 1119.525691 mm3 target. Source identity established;
+  actual seating datum/model registration and cause of penetration OPEN.
+- Right rail solid 37 overlap 0.008696 mm3, depth 0.000029064 mm; left
+  groove throat ~2.000 mm vs 1.5 mm carrier. Retain geometry; actual
+  fit, tolerance and populated module extraction remain OPEN.
+- Lid source/PH04/PH05B index 38 identified using 120 witnesses, seven
+  reconstructed cut volumes (total 2219.282205 mm3), 41 unchanged solid
+  signatures. Sampled identity, not exact global BRep equivalence.
+  +Z lift: 57 positions including zero; 33 positive-lift samples hit only
+  enclosure solids 17,18,24,26,37; no represented internal object hit.
+  First clear sample 15.5 mm, all subsequent sampled positions to 50 mm clear.
+  Four 14.137167 mm3 peak hits are consistent with fasteners, identity OPEN.
+  The reported -13.565905 mm fully-lifted metric is a signed global Z
+  bounding-box projection, NOT a true separation distance or interference.
+  Correct physical enclosure disassembly sequence and continuous path OPEN.
+- UB226 candidate uppermost cap: 10 samples each, 0..2.3 mm depression,
+  zero lid/spider overlap; protrusion 3.143888 to 0.843888 mm. Candidate
+  cap overlaps adjacent actuator solid in diagnostic translation; not
+  a physical kinematic proof. Seating, cap identity and latched travel OPEN.
+- Twelve support sites: zero represented upper tool-envelope hits at
+  radii 2.5, 3.5, 5 mm. Nominal support top elevations 16 mm (eight),
+  25 mm (four TE columns). Actual engagement, bottoming, preload, flatness,
+  stiffness and complete populated access OPEN. Uncoupled/coupled carrier
+  ideal strip stiffness 3.37x/12.70x vs 1.5 mm sheet; not structural release.
+- Conservative pad-to-metal clearance after provisional 0.25 mm radial
+  allowance positive at 12 sites, minimum MH1/H101 pin 3 = 1.523 mm.
+  R909 sole intended 0VA-CHASSIS link; final routed copper/physical
+  isolation and mated connector/harness clearance remain OPEN.
+- TE fused OEM model does not prove physical retaining hardware, keyed
+  flat engagement, shoulder/O-ring seating or torque; retain selected
+  architecture and earlier measured evidence. TE nut nominal lid gap
+  0.752512 mm (0.502512 mm after illustrative 0.25 mm allowance).
+- Exact mating models for Molex Micro-Lock Plus and Samtec personality
+  not located in scoped evidence inventory; no substitute envelope qualified.
+- All original evidence retained; V1/V2 failure records preserved.
+  Evidence directories (relative to established Dropbox reports root):
+  - `S35B_R02_PH05C_INTEGRATED_READONLY_20261202T213827509112Z` manifest SHA-256 `B51CAA706400410EC985E861EE80483CC34303536D6E835D1B1F5B82BFC08D90`.
+  - `S35B_R02_PH05C_V2_CONTINUATION_20261202T214528388160Z` manifest SHA-256 `985E57371DC273244FD14D171DF6A28D9764C3A2E4AE7B03B7BF75B45F98D948`.
+  - `S35B_R02_PH05C_V3_LID_CONTINUATION_20261202T215449142556Z` manifest SHA-256 `D2445AEFF1130B4A10DCAD477C2DB5054245AF15C89311CF29D4179734B1B1D8`.
+  V3 payload SHA-256 identities:
+  - `PH05C_ANALYTICAL_SENSITIVITY.json`: `001151BE49A7370C59951A939939EC8BCFE6E38D87C750AFB63604939238BF17`.
+  - `PH05C_CONFIG.json`: `527740673E0C4F04A81DF2C46608323C1D6540786EC2DEE01A4A5AC71817359E`.
+  - `PH05C_EXECUTED_SCRIPT.py`: `0BDF08BE0CB2FF7D7A4EB3B2A9B0E1A8D8318E0EADD1B5AED806F91ABEF52ABB`.
+  - `PH05C_FOOTPRINTS.json`: `5F1DF843164073F095481DCCB772EE5F38455F25B176A939F7B3F48147E09BAE`.
+  - `PH05C_FREECAD.log`: `A8BB33502D194EF19A405572E18CCE8B59ED7B0E52FE3D7B6F4752FE1B6153DB`.
+  - `PH05C_INPUT_IDENTITIES.json`: `EBE2A7A82222C985CC77EC80FAF000D3515BA39AD79A56F51932B996B1909C10`.
+  - `PH05C_NATIVE_RESULTS.json`: `BA142B1EE5C08905369C426044A30C373A04408C48766A5D4D7BC9FEFE24607E`.
+  - `PH05C_SOURCE_INVENTORY.json`: `04F79E1CB3524F355BA856EFD6A6E62C3A0F9C527C0C8A2E353B426D217F762D`.
+  - `PH05C_SUMMARY.json`: `32384C1E385CC45AE189CF8E90E652A01808BD47380BF69F882073D22EFA01ED`.
+
+- Production PCB unchanged `063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B`. PH02-V5 development only.
+  PH03-CI CLOSED; four historical mechanical regression failures remain
+  OPEN. No new CI pass claimed. No mechanical authority supersession.
+- All four release permissions false: final_routing, layout_freeze,
+  bom_freeze, manufacturing_release. No production promotion or develop merge.
+- Archival policy: preserve exact executed script plus SHA-256 in evidence
+  package. Downloads copies are redundant only after verified archive and
+  accepted checkpoint. Legacy scripts not yet independently inventoried.
+
+**ONE next substantive engineering transaction:** PH06 local mechanical
+interface closure. Recover exact manufacturer mounting/retention and mated
+connector evidence, correct H901 local seating/model registration, select
+NKK finished hole/land geometry with tolerance and DRC, identify enclosure
+fasteners and actual service sequence, qualify UB226/NKK/TE physical seating
+and orientation, specify actual M3 hardware, tolerance/coplanarity/stiffness
+and isolation/harness fit. Use one consolidated evidence/implementation gate;
+recover previously supplied measurements first. Do not repeat PH05C nominal
+screens, architecture or PH03-CI absent contradictory evidence. Preserve
+four holds. New chat recommended using this governed checkpoint.
+
+---
+
+## HISTORICAL — S35B-R02 PH05B integrated nominal screen (2 December 2026)
 
 **Classification:** user-accepted integrated nominal development screen;
 physical qualification OPEN. NOT FOR FABRICATION.
