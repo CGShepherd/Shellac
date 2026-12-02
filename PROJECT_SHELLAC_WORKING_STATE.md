@@ -1,4 +1,88 @@
-## CURRENT — S35B-R02 PH05C integrated native interface discrimination (2 December 2026)
+## CURRENT — S35B-R02 PH06 H901 analytical correction disposition (2 December 2026)
+
+**Classification:** H901 analytical investigation accepted; local corrected
+STEP established; persisted integrated population equivalence OPEN; physical
+qualification OPEN. NOT FOR FABRICATION. PH06 overall remains OPEN.
+
+- Source baseline `70e0372681a46ea044b525962cc8344f0478740b`; branch `feature/s35b-r02-seven-control-implementation`.
+  Production PCB SHA-256 `063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B` unchanged. PH02-V5 development only.
+  No generator/model binding or design authority changed.
+- Retain Option 2 eight PCB supports, four independent TE columns/spider,
+  all seven control centres, H802, 220 x 148 mm PCB, carrier 240 x 199 x
+  1.5 mm and reinforcement 230 x 199 x 2 mm, 13 mm rotary and 16.5 mm UB226
+  candidate apertures. All PH05C results retained; no repeat absent contradiction.
+- H901 exact source `mechanical/mcad/models/Molex_0039299063_5566-06A2.stp`,
+  Git blob `3189e8a0e606754ef6d2d259534880c25e4e732c`, SHA-256 `40CD349DCD35A3AA04844D09E13F92A40D90F1A664E1AD8BAEC2CD010259E87A`.
+  V1 observed ten contours (six contacts, four lobes of two split pegs);
+  initial six/eight-contour assumption rejected valid sections. V2 paired
+  lobes and established unique geometric orientation over six straight sections:
+  active X +90 degrees then Z +180 degrees, translation [4.2,-2.55,0] mm.
+  Pin-1 physical/polarisation and seating qualification still OPEN.
+  Local 1.6 mm coupon residual 1.862504616 mm3 confined to split pegs;
+  corrected local STEP `H901_LOCAL_CORRECTED_DEVELOPMENT.step` SHA-256 `B72D430695DFC36C0F6565676DF392C7BEB3C9712DD2ED5F857BA22440A00C81`.
+- V2 world-transform witness failed; V3 authenticated the original solid 58
+  by archived bounding box, volume and original 158.657881900 mm3 overlap.
+  Actual assembly PCB F.Cu bearing Z16.045 mm, historical export Z15.960 mm;
+  represented substrate 1.510 mm, NOT the nominal 1.600 mm fabrication thickness.
+  Eight actual hole witnesses pass; six electrical terminals registered.
+  Both Z cases: 1.757738731 mm3 residual (98.892120% reduction), four peg
+  fragments only, no hits with other 196 represented components or represented
+  mechanical objects. Adopt Z16.045 as development bearing candidate only.
+  Retain 1.4 mm PTH and 3.0 mm NPTH; do not enlarge to remove a rigid-body
+  snap-fit intersection. Actual tolerance, elastic retention and physical fit OPEN.
+- V3 in-memory geometry gates all true; saved individual population signature
+  comparison failed. Archived global STEP `H901_GLOBAL_BEARING_CANDIDATE_NOT_FOR_FAB.step` SHA-256
+  `9E5B4D3BC3BA8F0971623906F82B0FC8EFA3464E4FDCCE28CBE2CF5BFC2565B2`. Archived FCStd `PH06_V3_H901_CORRECTED_ASSEMBLY_NOT_FOR_FAB.FCStd` SHA-256
+  `36E9AFEE746F6BB0F4F2D21C7036A15CA75B02A598D801A48A35B8A22AD90302` is unverified development artefact, NOT assembly authority.
+  V4 stopped before population matching: Part.Compound lacks CenterOfMass.
+  No successful persistence verification, no evidence of a new fit collision.
+  Defer persistence investigation; do not repeat V3 collision analysis merely
+  to fix a serialisation or API check. Revisit when needed for final assembly.
+- NKK NR01: retain 1.0 mm manufacturer nominal holes and 3.5 x 1.5 mm lands;
+  crimped mounting feature retention, finished hole tolerance and absolute
+  numbered orientation OPEN. No drill enlargement authorised. TE previously
+  supplied physical measurements retained (shoulder-to-pin 11 mm, shoulder-to-
+  shaft 27 mm, additional shoulder 1 mm, flat start 1 mm, axial flats 6.5 mm,
+  thread 6.5–7 mm, nut 1.5 mm, washer 1 mm); uncalibrated user-reported evidence.
+  Keyed engagement, compression, preload and physical orientation OPEN.
+  UB226 seating and latch travel OPEN; retain four-lid-screw removal sequence
+  as manufacturer-supported, actual fastener identity and module extraction OPEN.
+  Eight 16 mm and four 25 mm nominal supports retained; actual M3 hardware,
+  engagement, torque, coplanarity/stiffness, mated harness fit and isolation OPEN.
+- Downloads V1 audit: 246 scripts, 235 no exact archive found within scoped
+  search, six exact archive/checkpoint linkage unverified, four byte-identical
+  copies linked to authenticated PH05C manifests, one executing script; no scan
+  errors. No deletion authorised/performed. ZIP-contained scripts and external
+  archives not covered. Preserve all; later consolidated audit/archive of
+  unmatched legacy scripts, distinguishing executed and unexecuted material.
+- Evidence: 92 prior files authenticated at publication, including all PH05C
+  and PH06 V1–V4 evidence. Reports-root directories and manifest SHA-256:
+  - `S35B_R02_PH06_INTERFACE_GATE_20261202T221507052753Z`: `C2AC244164CE8D068E3A414E1E7DB57BC8D2C074BC4EF2038F64ED3DA9349E60`.
+  - `S35B_R02_PH06_V2_H901_LOCAL_CORRECTION_20261202T222111320871Z`: `AC2030EE884A570B7811206861316D9559F44F764ECB3DA38EEAB677EEE58140`.
+  - `S35B_R02_PH06_V3_H901_BEARING_CANDIDATE_20261202T222532499763Z`: `B81B5CE5B5CDD2D9C3A548664385686D22E4D9FD2FB4502E7134DD1777AEC19F`.
+  - `S35B_R02_PH06_V4_PERSISTENCE_20261202T223015552525Z`: `53346132694877737B070C0D679AE78FB6E587D726361579F83A88F39635F8AB`.
+  - `S35B_R02_PH06_H901_ANALYTICAL_CHECKPOINT_20261202T223410554874Z`: `F9F9C59A4A94A255D9E834E5433C07AF28BD72445CFBA1342EBD314848ABEDE3`; checkpoint executed script SHA-256
+    `2F26CC9EA7AA9E5972EC551E58C53D05108EA8ED51539EB34BB297BE0A65ADE8`. Archive is prepublication evidence, not proof of Git push.
+- PH03-CI CLOSED as previously recorded; four historical mechanical regression
+  failures OPEN. No new CI pass claimed. All four permissions false:
+  final_routing, layout_freeze, bom_freeze, manufacturing_release.
+  No production promotion or develop merge.
+
+**ONE next substantive engineering transaction:** PH06 consolidated remaining
+local interfaces and shadow-only binding implementation: authenticate V2 H901
+STEP, reconcile generator binding and KiCad native export in isolated shadow
+candidate (verify pin/peg registration and no unrelated changes; no production
+promotion), recover exact manufacturer mating/retention and hardware evidence,
+close NR01/UB226/TE seating/orientation, Metcase fastener/service sequence,
+M3 engagement/coplanarity/stiffness and harness/isolation interfaces wherever
+supported. Use one substantial consolidated gate; preserve open qualifications
+when evidence is absent. Do not reopen architecture, support positions, PH05C,
+PH03-CI or the completed H901 analytical screen without contradictory evidence.
+Separate legacy archive audit may be combined administratively; no deletion.
+
+---
+
+## HISTORICAL — S35B-R02 PH05C integrated native interface discrimination (2 December 2026)
 
 **Classification:** accepted analytical evidence; physical qualification OPEN.
 NOT FOR FABRICATION. PH05C analytical investigation CLOSED; no physical design release.
