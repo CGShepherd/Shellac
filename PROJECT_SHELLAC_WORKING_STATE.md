@@ -1,4 +1,109 @@
-## CURRENT — S35B-R02 PH06B native binding verification and interim audit reconciliation (3 December 2026)
+## CURRENT — S35B-R02 PH06C consolidated mechanical interface screening (3 December 2026)
+
+**Classification:** PH06C analytical and native diagnostic evidence accepted
+within the stated model limits. Physical qualification OPEN. NOT FOR
+FABRICATION. PH06 overall remains OPEN. No production migration authorised.
+
+- Source baseline `97ef71b8529bdf17eeff0ecd9d0a24dc368b9384`, parent `0c7ca5f022214e0982d5c195423b0bf89521b5f9`,
+  branch `feature/s35b-r02-seven-control-implementation`.
+  Production PCB SHA-256 `063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B` unchanged.
+- PH06B remote GitHub CI run 47057161120 independently verified:
+  821 passed in 27.77s, zero failures. Previous local regression:
+  821 passed in 43.42s. PH06C publication preflight regression:
+  821 passed in 52.75s. New remote CI remains to be checked after publication.
+- Implemented authority remains unchanged: interim 220 x 148 mm native
+  PCB with four existing mounting holes. Preserve historical SR-040,
+  AE-076B, existing native ownership and release authority. Selected-next
+  Option 2 is not yet live mechanical production authority.
+- Retain eight PCB supports, four independent TE columns/spider, all
+  seven control centres, H802, 240 x 199 x 1.5 mm carrier, 230 x 199 x
+  2 mm reinforcement, 13 mm rotary and 16.5 mm UB226 apertures.
+  No relocation justified by PH06C diagnostic envelopes.
+- OEM acquisition: eight of ten essential documents locally recovered;
+  UB2 catalogue and Molex 5055780002-SD Rev A header drawing independently
+  reviewed online but local PDF acquisition OPEN. Do not repeat automated
+  acquisition. Exact selected Molex order numbers covered by header
+  family drawing. Receptacle drawing 5055700001 PSD 000 Rev C archived.
+  Retain failed download artefacts; no deletion.
+- NR01 manufacturer G42-G45 catalogue archived. Crimped retention feet;
+  nominal 1.0 mm holes retained. Terminal numbers not physically marked.
+  Absolute orientation needs product marking side, detent and continuity
+  witnesses. Do not infer electrical numbering from unlabelled STEP solids.
+- UB226 native datum: candidate housing top Z28.9954, OEM cap top
+  Z36.9964, manufacturer latched cap height 7.0 above housing. Calculated
+  latched protrusion 2.142888336 mm and depression 1.001 mm for both
+  switches. Retain direct mounting; physical datum and cap state OPEN.
+- M3 development candidates: Harwin R30-1011602 x8 and R30-1012502 x4;
+  lower M3x8, PCB upper M3x6, TE upper M3x8. Nominal penetrations
+  4.5, 4.4 and 4.4 mm respectively; opposing screw separation 7.1 mm,
+  6.95 mm at minimum pillar length only. Actual screw head datum,
+  effective thread engagement, countersink integrity, torque, matched
+  heights, flatness, stiffness and preload OPEN.
+- TE reported thread length 6.5-7.0 mm, illustrative 4.0 mm spider/
+  washer/nut stack leaves 2.5-3.0 mm nominal budget; not verified
+  usable thread engagement. Actual keyed seating, O-ring compression,
+  load path and PCB preload OPEN. No reopening of accepted switch map.
+- Native execution: FreeCAD 1.1.4; 75 objects, 42 enclosure solids,
+  197 original component solids, all four sections completed with zero
+  section errors. Bearing Z16.045 development only; substrate 1.510 mm.
+  Corrected H901 development geometry reused, not requalified or promoted.
+- Molex diagnostic rectangular envelopes: H101 seated hit COMPONENT_045
+  1.140858 mm3; withdrawal COMPONENT_097 at 6/8/12 mm. H201 seated
+  COMPONENT_134 2.889933 and COMPONENT_066 1.140858 mm3; withdrawal
+  hits at all six samples, involving COMPONENT_134/027/049/024.
+  H801 clear at all six samples. H802 seated clear; withdrawal
+  COMPONENT_181 at 2/4/6/8 mm. No support/column collisions.
+  Raw hit counts at 0/2/4/6/8/12 mm: H101 0/0/0/1/1/1;
+  H201 1/2/2/4/3/2; H801 all zero; H802 0/1/1/1/1/0.
+  Actual OEM body registration, component ownership, latch and wire
+  envelopes OPEN. Do not relocate from conservative box results alone.
+- H120/H220 illustrative personality connector column intersects
+  COMPONENT_077 (0.104257 mm3) and COMPONENT_019 (1.000228 mm3)
+  respectively, unchanged over four withdrawal allowances. SLW insertion
+  specification 2.16-2.92 mm; TSW post 5.842 mm. Illustrative assembled
+  stack 11.634-12.394 mm, nominal gap 3.651-4.411 mm and correlated
+  disengagement gap 1.491 mm. Assumed card/header thicknesses are not
+  released geometry. Actual seating, card envelope and gain-shunt
+  handling OPEN. Prefer evaluating service with carrier extracted.
+- Metcase bidirectional nominal extraction: 27 positions per direction,
+  0-260 mm in 10 mm steps, hypothetical removal of lid, selected end panel
+  and candidate screws. Only original carrier/rail residual at case
+  solid 37; maximum 0.008696 mm3, monotonically reducing after 10 mm,
+  first clear sample 220 mm. No other represented module collision.
+  Retain this result. Actual fastener identities, stops, rail tolerance,
+  harness disconnection, missing model population and continuous
+  motion qualification OPEN.
+- Evidence archives under Shellac_Engineering_Staging/reports:
+  - `S35B_R02_PH06C_OEM_ACQUISITION_20261203T0745238364366Z` manifest SHA-256 `19971FB7598C8C9AC842E87088AB942D6401E6501375DCD1F9B2131228F1079E`.
+  - `S35B_R02_PH06C_OEM_TARGETED_RECOVERY_V2_20261203T0855169613643Z` manifest SHA-256 `290F06106F998EB5C92B5DDD4DF672ED131B64784FD111C06B86E4654DCE443D`.
+  - `S35B_R02_PH06C_CONSOLIDATED_INTERFACE_20261203T150814850485Z` manifest SHA-256 `08BCFDE2788D402CF7046845C0D45298F0805C8331398D84C542F2CC84BD861C`.
+    Native results SHA-256 `CA4CA9C17112C39FBF197F6598B066F77753CE4D6A1A9D91B534176BBA77C88E`.
+    Analytical results SHA-256 `D89529A46C062F08AD9033A8E8FC564BE5864D7CDDA9F93697F691246DAD2493`.
+  - `S35B_R02_PH06C_CHECKPOINT_20261203T151540975758Z` is the PH06C checkpoint prepublication
+    archive; its manifest and eventual remote commit are independently
+    verified after execution, not self-recorded.
+- All four holds remain false: final_routing, layout_freeze, bom_freeze,
+  manufacturing_release. No develop merge, Downloads deletion, production
+  PCB migration, H901 production binding or physical qualification.
+  Full assembly persistence remains OPEN.
+
+**ONE next substantive engineering transaction:** PH06D targeted interface
+discrimination and authority readiness. Attribute the ten implicated
+component solids (019,024,027,045,049,066,077,097,134,181) to exact native
+footprints using independently verified registration, not proximity alone.
+Discriminate genuine versus conservative envelope hits using exact
+manufacturer geometry or dimensioned profiles; include H101/H201/H802
+and H120/H220, actual personality and gain hardware, harness/service and
+remaining isolation interfaces. Establish physical witnesses or explicit
+pre-fabrication hold dispositions for NR01/UB226/TE and M3 hardware.
+Prepare the atomic successor authority and implementation trial scope.
+Do not repeat accepted general extraction, H901 analytical/native shadow,
+PH05C or PH06B investigations absent contradictory evidence. Maintain
+implemented versus selected-next separation until the atomic migration.
+
+---
+
+## HISTORICAL — S35B-R02 PH06B native binding verification and interim audit reconciliation (3 December 2026)
 
 **Classification:** H901 native shadow binding geometry verified; interim native PCB
 identity audit reconciled on the feature branch only; physical qualification and
