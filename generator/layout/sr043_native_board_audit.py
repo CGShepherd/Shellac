@@ -5,8 +5,9 @@ This module deliberately separates:
 - configuration authority to perform final routing.
 
 A board may be structurally coherent while final routing remains explicitly held.
-SR-040 mounting-hole coordinates are board-local; native KiCad pose is therefore
-checked against Edge.Cuts lower-left + the SR-040 board-local hole centre.
+S35B-R02 interim native mounting-hole coordinates are board-local; native pose
+is checked against Edge.Cuts lower-left + the independent interim hole centre.
+This is not support-architecture or routing authority.
 """
 from __future__ import annotations
 
@@ -24,7 +25,7 @@ from dataclasses import asdict, dataclass
 import yaml
 
 from generator.layout.preliminary_placement import build_preliminary_placement_baseline
-from generator.mechanical.sr040_audio_freeze import frozen_audio_board_outline
+from generator.mechanical.s35b_r02_native_interim_contract import native_interim_board_contract
 
 BOARD = Path("out/kicad/ProjectShellac.kicad_pcb")
 ROUTING_HOLD = Path("config/release/ae071_prerouting_hold.yaml")
@@ -161,7 +162,7 @@ def _routing_authorized() -> bool:
 
 def audit_native_board() -> NativeBoardAudit:
     text = BOARD.read_text(encoding="utf-8")
-    outline = frozen_audio_board_outline()
+    outline = native_interim_board_contract()
     placement = build_preliminary_placement_baseline(
         width_mm=outline.outline.width_mm,
         depth_mm=outline.outline.depth_mm,

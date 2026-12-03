@@ -1,4 +1,79 @@
-## CURRENT — S35B-R02 PH06 H901 analytical correction disposition (2 December 2026)
+## CURRENT — S35B-R02 PH06B native binding verification and interim audit reconciliation (3 December 2026)
+
+**Classification:** H901 native shadow binding geometry verified; interim native PCB
+identity audit reconciled on the feature branch only; physical qualification and
+production model binding OPEN. NOT FOR FABRICATION. PH06 overall remains OPEN.
+
+- Source baseline `0c7ca5f022214e0982d5c195423b0bf89521b5f9`; branch `feature/s35b-r02-seven-control-implementation`. Production PCB SHA-256
+  `063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B` unchanged. Original H901 manufacturer model unchanged. PH02-V5 development only.
+- PH06B original and corrected filtered KiCad exports both succeeded; original
+  solid registration witness passed. Exactly one isolated H901 model pathname
+  replaced; no footprint, drill, net, offset or unrelated native change.
+  Corrected local STEP SHA-256 `B72D430695DFC36C0F6565676DF392C7BEB3C9712DD2ED5F857BA22440A00C81`;
+  corrected native STEP SHA-256 `C06F901B13FE2FEF0666210B4E8180B9F8A35A18CFA13CD87E450F00A92F183B`.
+- PH06B V1 bounding-box prerequisite incorrectly rejected equivalent exported
+  geometry. V2 compared authenticated archived solids without reexport: at
+  Z15.960 mm, common-volume symmetric difference 2.274e-13 mm3 and bidirectional
+  cut difference zero; independent local-pose comparison also passes. At
+  Z16.045 mm, common symmetric difference 26.883612 mm3 and cut difference
+  26.883596 mm3: correctly rejected. The two methods agree at 0.01 mm3 threshold.
+  V3 reference STEP vs independent local pose also equivalent. Native export
+  matches historical export datum, not development bearing plane; do not impose
+  a permanent 0.085 mm offset merely to reconcile development coordinate systems.
+  H901 pin numbering/polarisation, physical seating and elastic peg retention
+  remain OPEN; retain 1.4 mm PTH and 3.0 mm NPTH. V3 in-memory collision result
+  retained: 1.757738731 mm3 peg-only residual, no other represented collisions.
+  V3 FCStd population persistence remains unverified; no new persistence claim.
+  Production binding remains unchanged, not authorised for promotion by this record.
+- Interim audit correction: preserve historical SR-040 and G3-OUT-007 Rev A0
+  (220 x 140 mm). Independent S35B-R02 native identity contract expects 220 x
+  148 mm with four existing board-local holes (5,8), (215,8), (215,132), (5,132)
+  in KiCad Edge.Cuts frame (20,20); no hole movement. Native audit consumes the
+  interim contract, not historical carrier-derived depth. Existing ownership,
+  lock, output-exclusion, unrouted and four-layer checks retained; routing
+  authorization remains separate. This is not full mechanical authority
+  supersession, nor fabrication or eight-support implementation.
+- Exact four-file candidate adopted from authenticated trial patch SHA-256
+  `7CBB9E1E3289975376856854FDBE9515FC0D215B4BA39AC02B05390F2B7B38DC`:
+  - `generator/layout/sr043_native_board_audit.py`
+  - `generator/mechanical/s35b_r02_native_interim_contract.py`
+  - `tests/test_ae071b_native_mechanical_ownership.py`
+  - `tests/test_s35b_r02_native_interim_contract.py`
+  Isolated trial: 821 passed in 46.83s; five additional tests include wrong
+  hole position, wrong depth and unlocked-hole negative controls. Local
+  publication preflight regression: 821 passed in 43.42s. No remote CI pass
+  asserted until independently checked after publication. Existing native audit
+  is not a comprehensive geometric DRC or physical qualification gate.
+- Retain Option 2 eight PCB supports and four independent TE columns/spider,
+  seven centres, H802, 220 x 148 PCB, lower carrier 240 x 199 x 1.5 mm and
+  reinforcement 230 x 199 x 2 mm, candidate 13 mm rotary and 16.5 mm UB226
+  apertures. NR01 retention/numbering, TE keyed hardware and seating, UB226
+  latch and seating, exact M3 engagement/torque/coplanarity/stiffness, mated
+  harnesses and Metcase actual service/extraction all OPEN. Preserve accepted
+  PH05C/PH06 evidence, no repetition absent contradictory evidence.
+- Evidence: 137 prior files authenticated before publication. Reports-root:
+  - `S35B_R02_PH06B_BINDING_AUTHORITY_20261203T064721397090Z` manifest SHA-256 `F41E373C6386C5979CD1E03FC41EDB9E774159FA95915A6907F26447FBD7EA4D`.
+  - `S35B_R02_PH06B_V2_NATIVE_COMPARE_AUDIT_TRIAL_20261203T065228436229Z` manifest SHA-256 `3E5C52B8AC4EF5EB956BCB025A77C204BEF9F1F09438C77ADD83F55B5BEDA769`.
+  - `S35B_R02_PH06B_AUDIT_PUBLICATION_20261203T071945823601Z` manifest SHA-256 `AA7D2C7D2CA45053C4A8A4E3B649E9D7BE82A48281CB347C923FF537C3720CBA`;
+    executed publication script SHA-256 `8A1C9FC14D2E3E48B4B6741A0D5746336A677F62E0453722047FF4D299E2751E`. Manifest is
+    prepublication evidence, not proof of Git push or remote CI.
+- Downloads inventory retained, no deletion. All four holds remain false:
+  final_routing, layout_freeze, bom_freeze, manufacturing_release. No merge
+  to develop, no production PCB or binding migration, no physical qualification.
+
+**ONE next substantive engineering transaction:** consolidated PH06 remaining
+local mechanical interface and authority reconciliation: recover exact manufacturer
+mating/retention and hardware evidence; close NR01/UB226/TE seating/orientation,
+Metcase actual fastener/service sequence, M3 engagement/coplanarity/stiffness and
+harness/isolation interfaces wherever supported, then reconcile controlled current
+mechanical selected-next vs implemented authority and plan atomic native migration.
+Retain historical SR-040; do not reopen H901 analytical/native shadow verification
+or PH05C absent new evidence. Production H901 binding and full assembly persistence
+remain distinct later gates. No fabrication or release permission.
+
+---
+
+## HISTORICAL — S35B-R02 PH06 H901 analytical correction disposition (2 December 2026)
 
 **Classification:** H901 analytical investigation accepted; local corrected
 STEP established; persisted integrated population equivalence OPEN; physical

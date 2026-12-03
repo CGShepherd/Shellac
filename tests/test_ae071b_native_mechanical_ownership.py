@@ -3,7 +3,7 @@ import re
 
 from generator.layout.footprint_contract import build_footprint_contract, PopulationStatus
 from generator.layout.sr043_native_board_audit import audit_native_board
-from generator.mechanical.sr040_audio_freeze import frozen_audio_board_outline
+from generator.mechanical.s35b_r02_native_interim_contract import native_interim_board_contract
 
 BOARD = Path("out/kicad/ProjectShellac.kicad_pcb")
 HOLD = Path("config/release/ae071_prerouting_hold.yaml")
@@ -100,7 +100,7 @@ def _edgecuts_origin_and_size(text: str) -> tuple[float, float, float, float, in
 
 def test_ae071b_mounting_holes_are_board_owned_locked_and_output_excluded():
     text = BOARD.read_text(encoding="utf-8")
-    frozen = frozen_audio_board_outline()
+    frozen = native_interim_board_contract()
     by_ref = {hole.identifier: hole for hole in frozen.mounting_holes}
     assert set(by_ref) == MECHANICAL_REFS
 
