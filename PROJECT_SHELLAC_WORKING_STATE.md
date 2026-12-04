@@ -1,4 +1,77 @@
-## CURRENT — S35B-R02 PH06D native component identity checkpoint (3 December 2026)
+## CURRENT — S35B-R02 PH06D drawing profile and corrective placement checkpoint (4 December 2026)
+
+**Classification:** drawing-profile diagnostic evidence ACCEPTED; identity gate CLOSED;
+corrective placement, exact profile and physical qualification OPEN. NOT FOR FABRICATION.
+No mechanical authority supersession, routing, production migration or release.
+
+- Baseline `712df53ce75ca381592cf1233f5f8f678e72440a`, parent `c7d6a73d98d42a596e577d40f9499c3a743826b2`, branch `feature/s35b-r02-seven-control-implementation`;
+  prior working-state blob `64ab96041c4277a3cf4a91d4b0ec4743371fe18f`. Production PCB SHA-256 `063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B` unchanged.
+- Prior checkpoint independent remote CI run 47321400795/job 145001518547:
+  821 passed in 39.23s at the exact baseline commit. Profile screen local 821 passed
+  in 44.61s; checkpoint local regression: 821 passed in 46.33s. New CI to be independently checked.
+- Preserve Option 2 selected-next (not implemented), 220 x 148 interim board,
+  eight supports, four independent TE columns/spider, seven centres, H802,
+  carrier/reinforcement and apertures, and PH06C bidirectional nominal extraction.
+  Preserve historical SR-040, AE-076B, G3-OUT-007 and PH06B interim contract.
+- V2 native component identities 196/196, including all ten target identities,
+  remain accepted; no reexport or registration repeated. H901 production binding OPEN.
+- Drawing screen used registered F.Cu component AABBs, not exact hardware solids.
+  Samtec SLW-1XX-01-X-X Rev X: 4.95 mm reference double-row width (5.59 is CES),
+  5.08 +/- 0.25 mm length, 4.57 mm reference height, 2.54 pitch;
+  insertion 2.16..2.92 mm. Centred nominal footprint projection gives
+  H120/R212 +0.055 mm lateral gap; H220/R214 -1.805 mm projected overlap.
+  Neither qualified to tolerance. Socket underside/relief, seating, card outline,
+  engagement and clearance remain open. Preserve diagonal POS/NEG pad map.
+- Molex 5055780002-SD PSD 000 Rev A nominal restricted region 10.6 x 8.1 mm
+  three-way; 8.6 x 8.1 two-way. H101/C102 and H201/C202 nominal encroachment
+  0.192 mm (header nominal gap +0.108, width-only tolerance overlap 0.042).
+  Reconstructed nail-centre axial datum not certified; restricted-area projection
+  not actual solid collision. C291 nominal restricted-area gap +0.2871 mm.
+  H801/H802 no nominal header-area hits; actual seated and service profiles OPEN.
+  Prior conditional receptacle lateral exclusion of C102/C202 is not sufficient.
+  Application spec 5055700001 PS A03 Rev F requires full latch release and axial
+  withdrawal; numerical stroke not established. Do not assume 12 mm sweep is required.
+  C101/C201, C291/C292/C293 and C905 withdrawal concerns remain open.
+- Confirmed gain placement blocker: H110 LOW (170.96,32.10) and H112 PARK
+  (170.96,39.30) have 2.96 mm nominal TSW body overlap along 10.16 mm axis.
+  H110.7/H112.1 and H110.8/H112.2 have distinct nets, 0.42 mm pad centre distance
+  and 1.28 mm inscribed copper-circle overlap (1.7 mm lands). H110/H111 and
+  H111/H112 have no mutual body or pad overlap in this screen. H112 is preferred
+  relocation candidate (inactive PARK); preserve LOW/HIGH pin pairing, safe default
+  and retain all three headers. No new coordinate selected or production move authorised.
+  Exact MNT-104-BK-G profile/extraction grip remain open. Existing 821 tests do not
+  catch this placement defect; add explicit geometry/DRC tests and negative controls.
+- NR01 1.0 mm nominal drill/crimp and orientation witnesses, UB226 seat/latch,
+  TE keyed seating/O-ring and effective engagement, M3 depth/runout/head/torque/load,
+  harness insulation/strain relief and isolation (R909 sole intended bond),
+  full assembly persistence and continuous extraction/rail tolerances all remain OPEN.
+  No repeated OEM acquisition or H901/PH05C/PH06B/PH06C investigations absent new evidence.
+- Initial profile checkpoint stopped at input-ledger comparison before any repository
+  change: Python tuples had been serialised as JSON arrays. V2 reconstructs these
+  as lists and retains strict ledger equality and all original hash checks.
+- Evidence root Shellac_Engineering_Staging/reports:
+  `S35B_R02_PH06D_PROFILE_SCREEN_20261204T123318262970Z` manifest SHA-256 `8C03B31627A2CD6B4AB31327D05152151A94846B648A5402613639EE7D4183BF` (five payloads);
+  profile results `D52F7337E25ABE01B6B56C37E3434D6D5711DABF5BBDB3BE38FE4C52D38FD8FF`.
+  `S35B_R02_PH06D_IDENTITY_CHECKPOINT_20261204T110032955217Z` manifest `C873F190F4B5779B005BC5C188C5F40DF2867E3241EEC61305D3D4921687FCB0`; V1 `S35B_R02_PH06D_TARGETED_DISCRIMINATION_20261203T152942148497Z` manifest `3C046D42FDFCB0D9F478390C302C00724B00237A604D8622C549AFE169F4698B`;
+  V2 `S35B_R02_PH06D_V2_REGISTERED_REUSE_20261203T154015058364Z` manifest `79628C8C7CC91B2FFECA608D5E7EE9E0497ED7F29475C409232AA9510FFCCA9E`. `S35B_R02_PH06D_PROFILE_CHECKPOINT_20261204T135848506108Z` is this checkpoint archive.
+  All four holds remain false: final_routing, layout_freeze, bom_freeze,
+  manufacturing_release. No H901 production binding or develop merge.
+
+**ONE next substantive engineering transaction:** isolated corrective placement
+and authority-readiness trial (NOT promotion). Screen H112 relocation and symmetric
+C102/C202 corrections, R212/R214 socket-clearance alternatives; first assess the
+whole registered population, exact copper/drill geometry, net and footprint invariance,
+board edges/supports/controls/service envelopes. Preserve RF/decoupling locality and
+paired channel behaviour; no unsupported relocation of C101/C201, C291/C292/C293 or
+C905. Produce quantified candidate margins, native DRC baseline/candidate comparison,
+negative controls, and explicit exact-profile/physical gates. Retain prior selected
+mechanics; consolidate successor authority/spec/manifest/decision index/generator and
+blocker updates for PH07, not silent promotion. No production modifications without
+reviewed evidence; all four holds remain intact.
+
+---
+
+## HISTORICAL — S35B-R02 PH06D native component identity checkpoint (3 December 2026)
 
 **Classification:** Native component identity gate CLOSED; interface profile
 and physical qualification OPEN. PH06D and PH06 overall remain OPEN.
