@@ -1,4 +1,91 @@
-## CURRENT — S35B-R02 PH06D drawing profile and corrective placement checkpoint (4 December 2026)
+## CURRENT — S35B-R02 PH06E/F nominal corrective placement checkpoint (4 December 2026)
+
+**Classification:** PH06E/F corrective placement and marking evidence ACCEPTED within
+nominal model scope; candidate 02 preferred selected-next, candidate 06 retained
+alternative. NOT FOR FABRICATION. No production placement, authority supersession,
+routing, layout/BOM freeze or manufacturing release authorised.
+
+- Source baseline `0f58fc3dc236d0dec8b47d890f49228dc148e42b`, parent
+  `712df53ce75ca381592cf1233f5f8f678e72440a`, branch
+  `feature/s35b-r02-seven-control-implementation`; prior working-state blob
+  `d79ca165c99b8b0fd44aade7636cbf3fd92f1e0d`. Production PCB SHA-256
+  `063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B` unchanged.
+  Baseline remote CI run 47349257302/job 145097069582: 821 passed in 44.99s.
+  PH06E local 821 passed in 43.76s; PH06F local 821 passed in 82.36s.
+  Checkpoint local regression: 821 passed (archive log); new CI to be independently checked.
+- PH06E V1 failed closed on confusion between archived original and candidate
+  KiCad project hash pins; V2 corrected both identities using the original
+  PH02 report, without modifying archive evidence. V2 authenticated 263 footprints,
+  665 pad geometries/nets and 256 registration poses. Individual screens passed
+  H112 290/1256; C102/C202 167/796; R212 389/796; R214 453/796.
+  All 12 joint candidates removed 28 native error records, introduced no errors,
+  retained all 480 unconnected identities; strict gate initially rejected 6–8
+  new silk warnings per candidate. PH06F screened all 12 against 196 registered
+  solids and corrected only H112/H120/R214 reference-property local XY tokens.
+- Both final candidates: 349 -> 292 DRC records, 57 removed, zero new identities;
+  nine shorting records, six clearances, four courtyard overlaps, nine solder
+  mask bridges, two hole-to-hole warnings, 12 silk overlap and 15 silk-over-copper
+  warnings removed. Unconnected identities 480 -> 480, no additions/removals.
+  Existing unrelated DRC and unrouted connections OPEN. No DRC rules relaxed.
+- Preferred candidate 02 origins mm: H112 (170.96,43.30), C102 (35.35,38.85),
+  C202 (139.35,38.85), R212 (206.48,30.867), R214 (223.38,34.867).
+  Candidate 06 differs only H112 X169.96; equal strict DRC and native minimum
+  clearance. Prefer 02 for alignment with H110 and lower total displacement.
+  Final reference local XY mm: H112 (1.27,10.6), H120 (-3.3,1.27), R214 (0,1.65).
+  Reference visibility, angle, layer, font, UUID, all non-reference bytes invariant
+  relative to PH06E candidate; only five footprint origins differ from PH02.
+  Candidate 02 PCB SHA-256 `400B07E478DF9745DC205F231AC00B2B5BFE4188EA69FEB3A71B03904FF1172C`;
+  candidate 06 `63DC197341CB8ADC560D54651E8994444DDCD535B743EEF81222FBBAF4496982`.
+- Native nearest represented-solid distances mm for both: H112/H110 1.040,
+  C102/R105 1.925, C202/R202 2.758, R212/R223 5.033, R214/R224 6.285466.
+  Zero positive intersections and zero evaluated service-proxy common volume
+  for these five moved components. H110/H112 baseline 39.701633 mm3 overlap
+  eliminated. Substrate excluded from solid collision (historical hole locations);
+  drill persistence, exact hardware, tolerance and continuous service OPEN.
+- Candidate 02 conservative projection margins: C102/C202 Molex restricted
+  region +1.558 mm; pad/drill enclosing-circle +0.163851 mm (0.15 screen only,
+  not the native 0.2 mm rule). Native DRC accepted; actual tolerance margin OPEN.
+  R212/H120 +0.555 and R214/H220 +0.897 mm profile gaps. H112 pad circle
+  +1.527918 mm. Exact mated profiles, seating, MNT shunt extraction and latch/wire
+  envelopes remain OPEN. Preserve all other components unless evidence supports change.
+- C102/C202 identical translations; CHASSIS endpoint proxy 5.068926 -> 6.337977
+  mm on both channels (+1.269051); not actual routing or RF parasitic proof.
+  R112/R114 fixed; R212/R214 moved independently; mirrored translation counterfactual
+  R112 (-0.5,-0.5), R114 (0,3.5) passed conservative geometric screen only.
+  Resolve physical feedback symmetry and route locality before PH07; no left-side
+  change yet approved. Retain gain pairing, inactive PARK safe default, diagonal
+  personality POS/NEG mapping, RF/decoupling intent.
+- Preserve Option 2 selected-next, eight supports, four TE columns/spider,
+  seven control centres, H802 (148.100001,125.7291), carrier/reinforcement,
+  apertures and PH06C nominal extraction. Production interim four-hole PCB
+  and historical SR-040, AE-076B, G3-OUT-007, PH06B contract unchanged.
+  H901 production binding, exact mated profiles, NR01/UB226/TE seating and mapping,
+  M3 effective engagement/load, rail tolerances, harness/strain relief/isolation,
+  full assembly persistence and electrical RUN gates remain OPEN.
+- Evidence under `Shellac_Engineering_Staging/reports`:
+  `S35B_R02_PH06E_CORRECTIVE_PLACEMENT_20261204T172934251986Z` manifest
+  `B1634341C4D567B7C49517B5111F598A01D4F964D22EA317533A8193A4BDDFA9` (90 payloads);
+  `S35B_R02_PH06F_MARKING_AND_NATIVE_20261204T182944796522Z` manifest
+  `98DB10DC743824C70E70CED21DA6F5615DBA4D178B9B0726D52073EB7E28E4DE` (24 payloads).
+  Both evidence manifests and payloads authenticated during checkpoint; candidate
+  DRC identity delta and byte invariance independently reconstructed from archives.
+  PH07_SUCCESSOR_AUTHORITY_DRAFT.json remains draft, not authority.
+- All four holds false: final_routing, layout_freeze, bom_freeze, manufacturing_release.
+  No develop merge or deletion of old scripts/evidence.
+
+**ONE next substantive engineering transaction:** isolated PH07 authority-readiness
+and SCH101 placement review using preferred candidate 02. First resolve feedback
+symmetry by comparing fixed-left versus paired R112/R114 translations with strict
+native DRC, registered-solid geometry, gain/loading topology and quantified locality;
+assess C102/C202 RF return/locality and exact profile/tolerance limitations without
+repeating prior registration, mechanical extraction or corrective search. Prepare
+atomic successor authority/spec/manifest/index/generator/native board/audit/tests and
+blocker reconciliation in a staged trial, not promotion. Do not silently supersede
+historical authority or close physical qualification; keep all four holds false.
+
+---
+
+## HISTORICAL — S35B-R02 PH06D drawing profile and corrective placement checkpoint (4 December 2026)
 
 **Classification:** drawing-profile diagnostic evidence ACCEPTED; identity gate CLOSED;
 corrective placement, exact profile and physical qualification OPEN. NOT FOR FABRICATION.
