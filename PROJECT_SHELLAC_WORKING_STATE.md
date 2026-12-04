@@ -1,4 +1,100 @@
-## CURRENT — S35B-R02 PH06C consolidated mechanical interface screening (3 December 2026)
+## CURRENT — S35B-R02 PH06D native component identity checkpoint (3 December 2026)
+
+**Classification:** Native component identity gate CLOSED; interface profile
+and physical qualification OPEN. PH06D and PH06 overall remain OPEN.
+NOT FOR FABRICATION. No design authority supersession or production migration.
+
+- Source baseline `c7d6a73d98d42a596e577d40f9499c3a743826b2`, parent `97ef71b8529bdf17eeff0ecd9d0a24dc368b9384`,
+  branch `feature/s35b-r02-seven-control-implementation`. Production PCB SHA-256 `063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B` unchanged.
+- PH06C remote CI run 47136619208/job 144360342649 independently verified:
+  821 passed in 43.81s, zero failures. PH06D V1 local 821 passed in 50.67s;
+  V2 local 821 passed in 72.63s (0:01:12). Checkpoint local regression: 821 passed in 61.29s (0:01:01).
+  New remote CI must be independently verified after publication.
+- Implemented interim four-hole 220 x 148 PCB and historical SR-040,
+  G3-OUT-007 Rev A0, AE-076B and PH06B interim contract remain distinct from
+  selected-next Option 2. Preserve all eight selected supports, four TE
+  columns/spider, seven centres, H802, 240 x 199 x 1.5 mm carrier,
+  230 x 199 x 2 mm reinforcement, 13 mm NR01 and 16.5 mm UB226 apertures,
+  and PH06C bidirectional nominal extraction. No relocation or authority
+  supersession justified by identity evidence alone.
+- V1 exported/imported all 196 reference-filtered components, zero export
+  errors; all ten identity matches failed because the historical assembly
+  frame transform was omitted. Retain V1 evidence, do not repeat exports.
+- V2 reused all 196 authenticated exports, no reexport. Independently
+  established PH06B transform: X rotation +180 degrees then translation
+  (0,0,17.555) mm; historical export bearing Z15.960 mm is not the
+  development substrate bearing Z16.045 mm. C191/H110/U101 independent
+  non-target witnesses passed; zero untransformed and wrong +0.085 mm Z
+  bounding-box candidates. Complete 196/196 unique solid-reference bijection
+  (H901/index 58 excluded by previously accepted identity), zero bidirectional
+  cut differences, maximum symmetric difference 2.2737367544323206e-13 mm3.
+  No further component registration or H901 shadow investigation required
+  absent contradictory evidence. H901 production binding remains OPEN.
+- Ten native solid identities verified: 019=R214, 024=C293, 027=C292,
+  045=C102, 049=C201, 066=C202, 077=R212, 097=C101, 134=C291, 181=C905.
+- H101 C102 and H201 C202: conditional lateral exclusion for receptacle body
+  only, +0.408 mm gap using 8.8 mm nominal housing width, drawing width
+  allowance 0.2 mm and assumed centring allowance 0.2 mm. Not full header,
+  latch, mating, wire or tolerance qualification. C101/C201 are symmetric
+  47 pF input capacitors at local Y13.2..15.2 mm; assess real withdrawal
+  distance rather than move them from arbitrary 12 mm diagnostic stroke.
+- H201 C291/C292/C293 (100 nF) at local Y5.258..7.258, 9.658..11.658,
+  14.058..16.058 mm are the asymmetric additional risk. Preserve input
+  RF locality and decoupling intent; only move after exact profile proof.
+- H802 C905 (1 uF 1206) local Y8.9309..10.5309 mm intersects withdrawal
+  proxy; retain H802. Establish actual disengagement travel and wire/latch
+  envelope before any capacitor relocation. H801 prior clear result retained.
+- H120 R212 (999 ohm) and H220 R214 (866 ohm) overlap nominal socket axial
+  range; exact registered SLW body outline is required. Do not treat both
+  as equivalent lateral cases: R212 local Y -3.260..-1.260 mm, R214
+  +1.940..+3.940 mm, both X0.133..1.333 mm. Prior card stack is illustrative.
+  Preserve both sockets, diagonal POS/NEG map and paired card concept;
+  service with carrier extracted remains preferred development sequence.
+- Exact gain hardware TSW-104-07-G-D/MNT-104-BK-G at H110/H111/H112;
+  personality SLW-102-01-G-D/TSW-102-07-G-D; Molex input 5055780321/
+  5055700301, output 5055780221/5055700201, crimp 5055721200.
+  Exact 3D profiles, gain pairing, physical orientation, access and card
+  envelope remain CLOSE_BEFORE_FAB. Retain no-low/high fail-safe default.
+- NR01 1.0 mm nominal holes, crimped retention, orientation witnesses;
+  UB226 actual latch and seating; TE key/O-ring compression/load path;
+  Harwin R30-1011602/R30-1012502 and actual M3 head/engagement, flatness,
+  torque and structural qualification remain OPEN. Retain previous
+  measurements and nominated hardware; no automated OEM reacquisition.
+  Harness/strain relief, R909 sole intended bond, copper-to-metal isolation,
+  actual rail tolerances/continuous service path, full assembly persistence
+  and physical qualification remain separate gates.
+- PH07 draft successor scope (NOT authority) archived with unchanged
+  `SUCCESSOR_AUTHORITY_PLAN.json`. Current spec and manifest, decision index,
+  document authority, active mechanical records, native/generator contracts
+  and pre-routing blockers require one atomic reconciliation; preserve old
+  records as history. No promotion, develop merge or Downloads deletion.
+- Evidence under Shellac_Engineering_Staging/reports:
+  - `S35B_R02_PH06D_TARGETED_DISCRIMINATION_20261203T152942148497Z` manifest SHA-256 `3C046D42FDFCB0D9F478390C302C00724B00237A604D8622C549AFE169F4698B` (410 files).
+  - `S35B_R02_PH06D_V2_REGISTERED_REUSE_20261203T154015058364Z` manifest SHA-256 `79628C8C7CC91B2FFECA608D5E7EE9E0497ED7F29475C409232AA9510FFCCA9E` (9 files).
+    Native results SHA-256 `6C931D9FAEE9C79DAE086428F39BC1E7428ED3D2511281B3647EC4AC0C857C0A`.
+    Population registration SHA-256 `030FEECA3F2192E431CB98CD333FC3324AE5EE4C1CBE46B26B800C9E387A1D16`.
+    Draft successor plan SHA-256 `F557D34A53D8CCA87B3DDB65C36850F746D58920CC0C9C16472CF51D51C2AF9A`.
+  - `S35B_R02_PH06D_IDENTITY_CHECKPOINT_20261204T110032955217Z` is the prepublication checkpoint archive; manifest and
+    resulting Git commit independently verified after execution.
+- All four holds remain false: final_routing, layout_freeze, bom_freeze,
+  manufacturing_release. No production H901 binding or mechanical migration.
+
+**ONE next substantive engineering transaction:** PH06D targeted hardware
+profile and authority-readiness closure using the authenticated 196-solid
+registration (no reexports). Register exact Molex header and mated housing
+profiles, justified latch disengagement/wire/service sweep; exact Samtec
+socket, card and gain shunt profiles; discriminate named components with
+quantified positive tolerance margin or explicit unresolved disposition.
+Complete or explicitly hold physical NR01/UB226/TE/M3 and harness/isolation
+witnesses; prepare consolidated atomic PH07 successor and implementation
+trial with all four holds preserved. Do not repeat PH05C, PH06B, H901 shadow,
+PH06C extraction, automated OEM acquisition or V2 identity analysis absent
+contradictory evidence. Keep selected geometry unless supported change is
+explicitly reviewed.
+
+---
+
+## HISTORICAL — S35B-R02 PH06C consolidated mechanical interface screening (3 December 2026)
 
 **Classification:** PH06C analytical and native diagnostic evidence accepted
 within the stated model limits. Physical qualification OPEN. NOT FOR
