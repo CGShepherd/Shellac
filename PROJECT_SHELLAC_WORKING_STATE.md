@@ -1,4 +1,76 @@
-## CURRENT — S35B-R02 PH06E/F nominal corrective placement checkpoint (4 December 2026)
+## CURRENT — S35B-R02 PH07A nominal SCH101 symmetry checkpoint (4 December 2026)
+
+**Classification:** PH07A isolated nominal comparison ACCEPTED; paired-left
+preferred development candidate, fixed-left retained alternative. NOT FOR FABRICATION.
+Whole-board symmetry/locality assurance OPEN; no production/authority promotion.
+
+- Governed pre-checkpoint HEAD `6f47de384d3b93e293e283e5f1b6cfe94cd701c4`, parent
+  `0f58fc3dc236d0dec8b47d890f49228dc148e42b`, branch
+  `feature/s35b-r02-seven-control-implementation`; prior working-state blob
+  `c57a8e33e7d505d3bec1069cce65c312f484cbf1`. Production PCB SHA-256
+  `063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B` unchanged.
+  Independent remote CI run 47409522280/job 145308967503: 821 passed in 39.40s.
+  PH07A local 821 passed in 78.22s. Checkpoint regression archived separately;
+  verify new remote CI independently before next material transaction.
+- PH07A evidence `Shellac_Engineering_Staging/reports/
+  S35B_R02_PH07A_SCH101_SYMMETRY_20261204T224220820894Z`, manifest SHA-256
+  `2F9146ED3CA1F10702A08D197995A566F3501C67B490767EB6FD394194ECF79A` (20 payloads).
+  Fixed candidate is PH06F 02 SHA-256
+  `400B07E478DF9745DC205F231AC00B2B5BFE4188EA69FEB3A71B03904FF1172C`;
+  paired-left SHA-256 `04061CC066B21E7E4021E81332A5970BA253C0A88BA4E255C13ED68055FC8922`.
+  Exact origin-only scope R112 (-0.5,-0.5) to (102.48,30.867), R114 (0,3.5)
+  to (119.38,34.867) mm. 665 pad UUID/net/layer/size/drill identities invariant;
+  all non-origin bytes invariant. Both native DRC 292, unconnected 480, zero
+  added/removed identities. Existing errors and unrouted connections remain OPEN.
+- Native 196 registered-solid reuse; seven target refs evaluated, zero positive
+  intersections or increased diagnostic service proxy interference. R112 nearest
+  represented-solid gap 4.533 -> 5.033 mm; R114 5.630431 -> 2.606866 mm to C294.
+  R212 5.033, R214 6.285466 mm unchanged. Substrate excluded; exact profiles,
+  tolerance, seating, complete assembly persistence and physical gates OPEN.
+- Local feedback homologues R112/R212, R114/R214 restored to (104,0) mm
+  translation; all matched local feedback anchors equal to numerical precision.
+  R112 PLUS_FB to U101.2 = 33.862769 mm; R114 PLUS_FB to U101.2 = 50.930635 mm;
+  locality itself remains to be reviewed, not validated by symmetry. Shared H110
+  R112.1/H110.2 vs R212.1/H110.6 = 71.943067/32.683001 mm; H111 R114.2/H111.1
+  vs R214.2/H111.5 = 61.929346/42.195942 mm. Shared header parasitic equivalence OPEN.
+- C102/C202 CHASSIS-to-local-input connector endpoint 5.068926 -> 6.337977 mm
+  each, unchanged by PH07A. Signal pad to homologous R105/R205 = 3.173745/36.095212
+  mm; H120.3/H220.3 = 173.189341/80.676661 mm. Significant asymmetric cartridge
+  loading branch geometry. These are Euclidean pad-centre distances, NOT routed
+  length, capacitance, loop-area or impedance evidence. R909 sole intended bond.
+- Preliminary PH02 archived snapshot SCH101 screen: 23 corresponding reference
+  pairs, matching normalised pad connectivity, local pad geometry and layers;
+  20 identical value strings, three channel-labelled equivalents. 16 pairs have
+  (104,0) mm translation, six (C191-194/C291-294, R104/204, R105/205) have
+  (68.43,0) mm, H120/H220 (11.2,0) mm. This is an initial archive-based screen,
+  not a complete BOM, schematic or parasitic audit. Decoupling locality and
+  both L/R and within-balanced-channel +/- matching need explicit review.
+- User raised concern about nonduplicated L/R physical layout. Proposed design
+  principle: translated replicated analogue blocks by default, justified deviations
+  only; preserve electrical equivalence, RF return, local decoupling and matching.
+  Record as engineering review criterion, not silently installed design authority.
+  No assumption that geometric matching alone proves acceptable performance.
+- Preserve selected-next Option 2, eight supports, four TE columns/spider, seven
+  centres, H802, carrier/reinforcement, apertures, PH06C nominal extraction and
+  historical SR-040, AE-076B, G3-OUT-007, PH06B contract. Exact profiles, tolerances,
+  seating, harness/strain relief/isolation, H901 production binding, complete
+  assembly persistence, electrical RUN gates and successor authority remain OPEN.
+  All four holds false: final_routing, layout_freeze, bom_freeze, manufacturing_release.
+  No develop merge, production promotion, rerouting or evidence deletion.
+
+**ONE next substantive engineering transaction:** PH07B read-only whole-board
+L/R symmetry and locality audit on authenticated paired-left development candidate,
+with explicit shared/unpaired and within-channel +/- ledger. Compare authoritative
+schematic/component specifications, native connectivity, local pad geometry,
+orientation, placement offsets and endpoint/decoupling/RF/feedback locality;
+identify mechanically justified deviations and priority defects. No blanket
+relocations or general placement search until the ledger is reviewed. Then PH07C
+bounded corrective work and PH07D atomic successor authority trial, not promotion.
+Retain existing mechanical decisions and completed registration/acquisition/extraction.
+
+---
+
+## HISTORICAL — S35B-R02 PH06E/F nominal corrective placement checkpoint (4 December 2026)
 
 **Classification:** PH06E/F corrective placement and marking evidence ACCEPTED within
 nominal model scope; candidate 02 preferred selected-next, candidate 06 retained
