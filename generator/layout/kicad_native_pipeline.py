@@ -91,6 +91,7 @@ def build_kicad_native_pipeline_baseline() -> NativePipelineBaseline:
             "Do not move manual-authority clusters to accepted state without Gate 3A review.",
             "Do not emit manufacturing holes until the enclosure/carrier freeze is approved.",
             "Run native KiCad DRC after every import or placement update.",
+            "Require qualify_successor_candidate with fresh generated native XML before accepting any successor board; logical parity is not DRC or release authority.",
         ),
     )
 
@@ -122,3 +123,11 @@ def write_kicad_native_pipeline_baseline(path: Path) -> NativePipelineBaseline:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(asdict(baseline), indent=2) + "\n", encoding="utf-8")
     return baseline
+
+
+
+def qualify_successor_candidate(board_path: Path, evidence_dir: Path, kicad_cli: Path) -> dict:
+    """Mandatory successor candidate logical connectivity gate; no production promotion."""
+    from generator.layout.successor_connectivity import qualify_successor
+
+    return qualify_successor(board_path, evidence_dir, kicad_cli)
