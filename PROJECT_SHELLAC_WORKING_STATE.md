@@ -1,4 +1,81 @@
-## CURRENT — S35B-R02 PH07B whole-board audit checkpoint (4 December 2026)
+## CURRENT — S35B-R02 PH07C1 connectivity trial checkpoint (5 December 2026)
+
+**Classification:** PH07C1 two-endpoint electrical trial ACCEPTED as preferred
+corrected development baseline only. NOT FOR FABRICATION. Existing native DRC
+shorts, unrouted connections, permanent parity guard and other release gates OPEN.
+
+- Pre-checkpoint HEAD `070e2c3d0735790c5d874f9b88500ad196d4b207`, parent
+  `a9c83644a65e5f0bf575ec1f33276325a3d07927`, branch
+  `feature/s35b-r02-seven-control-implementation`; working-state blob
+  `15c3b9452b448703a053e4dc9d0a0cef4579a684`. Production PCB SHA-256
+  `063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B` unchanged.
+  PH07B checkpoint remote CI 47451360685/job 145453670759: 821 passed in 50.53s
+  independently verified. PH07C1 local 821 passed in 74.45s; new checkpoint CI
+  must be verified independently before next substantive engineering transaction.
+- PH07C1 archive `Shellac_Engineering_Staging/reports/
+  S35B_R02_PH07C1_CONNECTIVITY_20261205T005836367535Z`; manifest
+  `3DAF5553E001C6FFFEBE4A30BCE10314C6CDDA1D4D5308DDE1BA5D10E974AAC7` (20 payloads).
+  Prior paired board `04061CC066B21E7E4021E81332A5970BA253C0A88BA4E255C13ED68055FC8922`;
+  preferred corrected candidate `29B4D1E1D2BC05B3EF197148594CC239D5D073D47D4F072F5A6981C363C57CBF`.
+  Only R4002.1 unconnected -> Net-(U401A-IN-) and R4502.1 unconnected ->
+  Net-(U401B-IN-) changed. 665 pad identities/geometries and all other bytes
+  preserved. Actual-candidate omission, crossed-net and unrelated-byte negative
+  controls passed. 621 common endpoints, source-bound PCB-unbound 2 -> 0,
+  zero source net splits/PCB net merges. Not full product parity certification.
+- Raw native DRC strict identity gate FALSE: 292 -> 292, two removed and two
+  added shorting_items records. Review accepts only these exact description
+  changes, NOT the physical shorts. Each added record has identical UUIDs,
+  coordinates, type and severity to its removed record, and the exact two
+  source-authorised net-name substitutions explain the descriptions.
+  R4002.1/C4094.2: 54e7ba1a-2211-43e8-b524-37841fbfeacf /
+  f944cb14-fc9e-4bbf-a111-e78a1ffeac66; amplifier output to -17V.
+  R4502.1/R4501.2: 5b4cfc06-dacc-40ec-a7bc-2cd230cc613d /
+  8b3a4700-a4fd-48f2-aa53-ff5c4650abaa; output to BUFFERED_R (100R bypass).
+  Both existing physical shorts remain fabrication blockers; resolve in SCH104
+  corrective placement. No global DRC relaxation. Unconnected 480 -> 482:
+  replace U401.2/R4001.1 edge with U401.2/R4002.1 and R4002.1/R4001.1;
+  add R4501.1/R4502.1. All changed edges confined to the two corrected nets.
+  No routing attempted or authorised.
+- Live final_gain.py blob 2514133b1a6bf884b8b3a03928493f3c8d921915
+  already connects both summing branches correctly. Native PCB production
+  has BOTH pads of R4002/R4502 unconnected; PH02 native migration only
+  corrected pad 2 of each. Archived source netlist and current builder agree.
+  Native placement pipeline blob eee3acea77654d4c6a33f6d8ee67d9229484a5bb
+  assigns KiCad ownership of PCB nets; generator owns placement intent.
+  Native audit blob 505c9d0648ae662d6e75b9b2c8f57bca28fc8fb8 is structural
+  and not comprehensive source-to-PCB parity. No evidence justifies altering
+  schematic topology. Historical origin of stale assignment not established.
+  Permanent successor parity guard, regression tests and mandatory integration
+  remain OPEN; do not make production tests falsely green by accepting stale
+  net assignments as valid. Preserve intentional MONO_AVG/MONO_R_LEG distinction.
+- Exception ledger: 37 source-only endpoints are explicitly excluded from
+  board and have empty footprint fields: seven hierarchy anchors, 17 panel
+  connector terminals, four LED terminals, two power-source symbols and seven
+  logical UI-control symbols. 14 PCB-only named pads all have no net: eight
+  connector retention pads and six unused OPA1655 terminals. Four board-only
+  mounting holes retained. These are explained absence categories, not full
+  physical qualification; retain harness/panel bond, terminal/NC physical
+  validation, H901 binding and shared-switch authority reconciliation gates.
+- PH07B locality findings retained. No coordinate selected or modified here.
+  Preserve Option 2, eight supports, four TE columns, seven controls, H802,
+  carrier/reinforcement, apertures and PH06C nominal extraction. Exact profiles,
+  tolerance, seating, harness, H901 production binding, assembly persistence,
+  RUN gates and procurement BOM OPEN. All four holds false: final_routing,
+  layout_freeze, bom_freeze, manufacturing_release. No develop merge/promotion.
+
+**ONE next substantive engineering transaction:** PH07C1B permanent successor
+source/PCB parity guard and negative regression controls. Require corrected
+mono binding and correct distinct destination nets; verify exact allowed
+non-board/NC exception identities, fail on unexpected endpoint omissions or
+net splits/merges. Establish explicit successor candidate gate without
+pretending the unchanged production PCB passes it. Then PH07C2 compact SCH101
+RF/loading/personality/feedback/gain/decoupling placement; PH07C3 remaining
+analogue locality, including the two SCH104 shorts; PH07D atomic successor
+trial, not promotion. Do not repeat prior registration/extraction/acquisition.
+
+---
+
+## HISTORICAL — S35B-R02 PH07B whole-board audit checkpoint (4 December 2026)
 
 **Classification:** PH07B diagnostic ledger ACCEPTED, electrical source/PCB parity
 and locality qualification OPEN. NOT FOR FABRICATION. No new design authority,
