@@ -1,4 +1,86 @@
-## CURRENT — S35B-R02 PH07A nominal SCH101 symmetry checkpoint (4 December 2026)
+## CURRENT — S35B-R02 PH07B whole-board audit checkpoint (4 December 2026)
+
+**Classification:** PH07B diagnostic ledger ACCEPTED, electrical source/PCB parity
+and locality qualification OPEN. NOT FOR FABRICATION. No new design authority,
+production placement, routing or release authorised.
+
+- Pre-checkpoint HEAD `a9c83644a65e5f0bf575ec1f33276325a3d07927`, parent
+  `6f47de384d3b93e293e283e5f1b6cfe94cd701c4`, branch
+  `feature/s35b-r02-seven-control-implementation`; prior working-state blob
+  `14037f28d8da860557a4032431a925c2bd917d3d`. Production PCB SHA-256
+  `063CBAAADEBE333CC04FDAAF3DEB39F846BF52D8D0A4ED1187C77E08AA264F3B` unchanged.
+  PH07A checkpoint remote CI run 47442561997/job 145423774524: 821 passed in
+  40.88s independently verified. PH07B local 821 passed in 47.85s.
+  Checkpoint regression archived separately; new remote CI to be verified.
+- PH07B evidence `Shellac_Engineering_Staging/reports/
+  S35B_R02_PH07B_WHOLE_BOARD_SYMMETRY_20261204T230755877867Z`, manifest
+  `056E7D318733C0F261FF0B397E611236DDA2C478E7BA3C80F21B178680415D26` (11 payloads).
+  Unchanged PH07A paired-left development board SHA-256
+  `04061CC066B21E7E4021E81332A5970BA253C0A88BA4E255C13ED68055FC8922`.
+  263 footprints, 665 pads, 109 pairs, 45 shared/unpaired, zero unclassified.
+  All 109 match normalised source value, source footprint, local pad geometry,
+  orientation and layer, and projected paired-endpoint partitions. 43 flags are
+  Function/Logical Function descriptions including intended asymmetric mono legs;
+  no differing component values or footprints identified. This is not complete
+  graph isomorphism, shared-terminal or procurement BOM certification.
+- Dominant placement offsets: SCH101 16/23 (104,0), six (68.43,0), one (11.2,0);
+  SCH103 38/40 (107,0), two (108,0); SCH107 18/18 (0,15.335); SCH108 15/20
+  (146.9,0) with five exceptions including connectors/test points. SCH104 four
+  pairs and SCH105 four pairs have mixed offsets in shared circuitry.
+- Source parity: 621 common endpoints; 23 source-only refs/37 endpoints and
+  four PCB-only mounting-hole refs/14 PCB-only endpoints (connector mechanical
+  pads and OPA1655 unused pins). Explicit per-item disposition still required.
+  Two source-bound PCB-unbound endpoints: R4002.1 must bind to
+  `Net-(U401A-IN-)` (U401.1/.2), R4502.1 to `Net-(U401B-IN-)` (U401.6/.7).
+  Currently singleton unconnected names. No other such endpoints found. No net
+  split/merge among remaining bound common endpoints; the partition check
+  excludes unbound pads and therefore does NOT exonerate the two defects.
+  AE-045 interim review corroborates 4.7k mono branches taken before 100R
+  isolation; consult live source/authority before correction. Preserve intentional
+  MONO_AVG vs MONO_R_LEG distinction, existing physical TE map and all other nets.
+  Correct candidate and responsible source/generator contract with negative
+  regression controls before production promotion. Existing 821 tests miss defect.
+- SCH101 HF bypass rail pad to assigned op-amp rail pin L/R mm: C191/291
+  4.588766/31.848288; C192/292 15.126576/20.536431; C193/293
+  3.984163/39.367426; C194/294 28.702566/64.064382. Locality poor even
+  on some left-channel paths. Prior service-proxy issues C291-293 retained.
+- SCH101 personality sockets C102.2/H120.2 vs C202.2/H220.2 =
+  175.609775/82.955078 mm; POS C101.1/H120.1 vs C201.1/H220.1 =
+  160.391675/67.593975 mm. Loading resistors to input amp pins POS
+  39.310181/74.263586 mm, NEG 37.764921/72.837323 mm. RF CHASSIS
+  returns POS 19.631244 mm vs NEG 6.337977 mm in each channel; equality L/R
+  is not +/- symmetry. R112/R212 to PLUS_FB amp input 33.862769 mm vs
+  R122/R222 MINUS_FB 21.816502 mm. Shared LOW header NEG disparity
+  79.670488/24.507947 mm. All distances Euclidean pad centres only;
+  no routed length, loop area, parasitic, CMRR or stability proof.
+- Prioritise source connectivity correction first, then compact coupled SCH101
+  RF/loading/personality, feedback/gain and local decoupling clusters. Preserve
+  local circuit topology, exact pad mapping, matched +/- and L/R parasitics;
+  do not blindly reproduce poor absolute locality or move service interfaces
+  without assessing exact-profile gates. No new coordinates selected.
+  Other blocks need named absolute feedback/decoupling/RF endpoint review;
+  dominant translations alone do not establish adequate layout.
+- Preserve Option 2 selected-next, eight supports, four TE columns/spider,
+  seven centres, H802, carrier/reinforcement, apertures, PH06C nominal extraction
+  and historical SR-040, AE-076B, G3-OUT-007, PH06B contract. Exact profiles,
+  tolerances, seating, harness/strain relief/isolation, H901 production binding,
+  full assembly persistence, RUN gates and procurement BOM remain OPEN.
+  All four holds false: final_routing, layout_freeze, bom_freeze,
+  manufacturing_release. No develop merge or production promotion.
+
+**ONE next substantive engineering transaction:** PH07C1 isolated source/PCB
+parity reconciliation for R4002.1/R4502.1 and disposition of remaining endpoint
+exceptions, using authenticated paired-left candidate and current source.
+Determine generator ownership, correct only proven defects in a staged trial,
+verify exact connectivity partition and native DRC delta, and add negative
+controls. Preserve existing intentional mono branch asymmetry and all other
+nets. Subsequently PH07C2 compact SCH101 locality/symmetry placement review,
+then remaining blocks and PH07D atomic successor authority trial. No repeat
+of completed registration, extraction or OEM acquisition without contradiction.
+
+---
+
+## HISTORICAL — S35B-R02 PH07A nominal SCH101 symmetry checkpoint (4 December 2026)
 
 **Classification:** PH07A isolated nominal comparison ACCEPTED; paired-left
 preferred development candidate, fixed-left retained alternative. NOT FOR FABRICATION.
