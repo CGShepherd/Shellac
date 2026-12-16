@@ -1,0 +1,33 @@
+# SHELLAC PH07C3C Stage A MA-02A simulator composition review — Rev A0
+
+**Classification:** Accepted nominal-condition simulator composition evidence only; MA02A-F01 OPEN; model adequacy OPEN; PCB allocations unassigned; NOT FOR FABRICATION. User authorised continuation following the proposed D01–D10 dispositions. No new qualification or release permission.
+
+## 1. Authority and provenance
+
+Predecessor HEAD `7f6200cc835114da14ec3ca7f9c027ed9a4bce56`, parent `0b710fd4c0654909824898e114f1abf6cc074e20`, working-state blob `7c55bd5e564eff43be3d147e310e316231cef25a`, SHA-256 `924b1d0a0cd8742dc56c6b80f8db996b0d2b4947f514164d3bfaafaef096a1f6`. MA-01 checkpoint `S35B_R02_PH07C3C_STAGE_A_MA01_CHECKPOINT_20261216T072957549949Z`, manifest `5c98c0aeef18b13a143affc297e6ca5d6ee8579f84378b4440d54edf73f53489`; exact-HEAD CI run 49744440611, job 153240570593, 847 passed in 49.76 s; local 847 passed in 51.72 s. Inherited 336 payload occurrences / 31 archives.
+
+MA-02A evidence `S35B_R02_PH07C3C_STAGE_A_MA02A_20261216T075645534427Z.zip`, SHA-256 `50970e5ae798f97a47b8c1ff7002352ca8ab76053ee259a82645086a0ce92ab5`, manifest `c4b78092cf0936c9ac20aab80123e594b06394ef1970e0a68c3bbaa342cac68e`, report `77679c415ac276724d9e0083096aa16a2569bd9ada6e8ea7984b0dd07a84807f`, worker `d84b2f65db136eee77e337d8f7c50e517ab077f9246bafeb5c80799374f33893`. 22 payloads (828,145 bytes), 23 ZIP entries including manifest. 28 project-source records, exact vendor/solver identities. Independent portable replay: all categorical fields and worst-point indices exact; four trace records differ only at floating-point roundoff in the computed delta/ratio fields across environments (replay relative allowance 1e-14, zero absolute floor; original composition limits unchanged). Private native RAW/logs and vendor bytes must remain local; local checkpoint replays them without simulation. 359 payload occurrences / 32 archives after portable review, including wrapper. Checkpoint adds six new occurrences (seven manifest-listed payloads including already-counted ZIP); projected 365 / 33 after independent publication authentication.
+
+## 2. Accepted D01–D05 and D10: limited composition integrity
+
+Five fixtures, each OP and AC: A1 OPA1655, A2 OPA1656, A3 OPA1612, A4 all forward, A5 all reversed. Independent electrically separate amplifiers, ±17 V, 27 °C, nominal gain 2, 10 kΩ feedback/gain/load, 1 kΩ source, zero DC stimulus, 1 V AC normalization, 10 Hz–10 MHz, 40 points/decade (241 points). Ten external observables per device. Comparison rule abs(test-ref) <= absolute floor + 1e-6 max(abs(test),abs(ref)); floor 10 nV or 1 pA. Frequency grid relative tolerance 1e-6. Investigation thresholds only, not PCB allocations. 10/10 runs, 18/18 groups, 180 trace comparisons and 21,780 pointwise comparisons, zero threshold exceedances. Forward/reverse OP and AC CSVs identical. No diagnostic markers reported. Maximum residuals:
+
+| Model | Voltage delta (V) | Current delta (A) | Maximum tolerance ratio |
+|---|---:|---:|---:|
+| OPA1655 | 5.6251083588e-11 | 8.435903998e-15 | 2.802623442e-5 |
+| OPA1656 | 8.456354150e-13 | 2.883647754e-15 | 9.580212297e-6 |
+| OPA1612 | 8.183974969e-13 | 5.684341886e-14 | 0.01420906781 |
+
+OPA1655/OPA1656 isolated outputs and all corresponding external observables exactly equal across 2,420 observations (one OP + 241 AC points × ten). This is limited fixture equivalence, not a general surrogate or physical accuracy claim. Preserve all three vendor originals unchanged and retain exact-device OPA1655 in current architecture. No namespace rewrite/custom macro-model; no repeat absent invalidating source or simulator changes. Existing candidate remains CONTROLLED_UNQUALIFIED. Dormant mechanisms not qualified. Composition integrity does not prove physical model fidelity or stability.
+
+## 3. D06 and D08: MA02A-F01 open
+
+Sampled output/stimulus gain maximum OPA1655 and OPA1656 69.5065195273 V/V at 5.308844442 MHz (~36.84 dB, ~30.82 dB above nominal 2); OPA1612 54.9758342127 V/V at 9.440608763 MHz (~34.80 dB, ~28.78 dB above nominal). These are exported complex AC data, not proof of instability or actual Shellac response. Nominal audio-band gain close to 2. The generic test fixture differs from production. Possible causes include input-capacitance/feedback interaction, genuine model resonance, compatibility, solver or output interpretation. No product or model modification justified. Subordinate finding MA02A-F01 OPEN; does not invalidate composition screen or create a new top-level numerical gap.
+
+## 4. D07/D08: next bounded transaction MA-02B/C
+
+Consolidate small-signal applicability and actual receiver admittance in a governed package with distinct work packages and decision gates. Prioritize B1 native LTspice measurement cross-check of peaking (including magnitude/phase against exported traces); B2 isolate source/feedback impedance effects, actual Shellac values and relevant manufacturer reference conditions; B3 reconcile manufacturer characteristics (typical vs guaranteed, conditions); B4 differential/common-mode complex response; B5 differential/common-mode input admittance and output impedance. C1 actual first SCH103 OPA1612 stage and feedback network from current generator; C2 complex PRE_EQ receiver admittance I_IN/V_IN; C3 assess whether equivalent simplification is justified. No arbitrary resistive load. Physical interconnect parasitics later. Establish scope and investigation thresholds before execution; if native cross-check or model suitability fails, retain evidence and stop reliance on affected domain. No automatic model rewriting or broad repeat. MA-02D noise, clipping/recovery, stability, supply and temperature/correlation checks deferred until the relevant engineering decision; no claims in these domains. MA-03 eight-case nominal DEFAULT converter/EP9/receiver factorial remains unchanged, then justified LOW/HIGH/current-condition sensitivity before numerical allocation.
+
+## 5. D09: retained obligations
+
+SA-01/02 historical-only closure; SA-03..10 OPEN, 13 numerical gaps and six whole-board risks OPEN; MA02A-F01 OPEN. All cumulative functional, numerical, measurement-boundary, mechanical, screening, connectivity, serviceability, one-off recoverability, DFM and assurance obligations preserved. No generator, schematic, selected components, BOM, PCB, routing, layout, screening, simulation-library or vendor changes. Final routing FALSE, layout freeze FALSE, BOM freeze FALSE, manufacturing release FALSE. Standard Chat. Next MA-02B/C only after independent Git/Dropbox/exact-HEAD CI checkpoint authentication. No new simulation in this checkpoint.

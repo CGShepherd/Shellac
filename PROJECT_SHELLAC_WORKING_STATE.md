@@ -1,4 +1,15 @@
-## CURRENT — S35B-R02 PH07C3C Stage A MA-01 OPA1655 source review checkpoint (15 December 2026)
+## CURRENT — S35B-R02 PH07C3C Stage A MA-02A composition checkpoint (16 December 2026)
+
+**Classification:** MA-02A nominal simulator composition PASS accepted; MA02A-F01 OPEN; model adequacy OPEN; no allocations; NOT FOR FABRICATION.
+
+- Predecessor `7f6200cc835114da14ec3ca7f9c027ed9a4bce56`, parent `0b710fd4c0654909824898e114f1abf6cc074e20`, working-state blob `7c55bd5e564eff43be3d147e310e316231cef25a`, SHA-256 `924b1d0a0cd8742dc56c6b80f8db996b0d2b4947f514164d3bfaafaef096a1f6`. Prior MA-01 checkpoint `S35B_R02_PH07C3C_STAGE_A_MA01_CHECKPOINT_20261216T072957549949Z` manifest `5c98c0aeef18b13a143affc297e6ca5d6ee8579f84378b4440d54edf73f53489`, remote CI 49744440611/job 153240570593, 847 passed. Accepted review `docs/knowledge/SHELLAC_PH07C3C_STAGE_A_MA02A_COMPOSITION_REVIEW_Rev_A0.md` SHA-256 `c13c9c2610d92becb935d38b21e90a5c1ce13756b64bf47b7bbb401c4a5e8904`. MA-02A ZIP `S35B_R02_PH07C3C_STAGE_A_MA02A_20261216T075645534427Z.zip` SHA-256 `50970e5ae798f97a47b8c1ff7002352ca8ab76053ee259a82645086a0ce92ab5`, manifest `c4b78092cf0936c9ac20aab80123e594b06394ef1970e0a68c3bbaa342cac68e`, report `77679c415ac276724d9e0083096aa16a2569bd9ada6e8ea7984b0dd07a84807f`, worker `d84b2f65db136eee77e337d8f7c50e517ab077f9246bafeb5c80799374f33893`. 359 payload occurrences / 32 archives after portable review; checkpoint `S35B_R02_PH07C3C_STAGE_A_MA02A_CHECKPOINT_20261216T082912300365Z` projects 365 / 33 following independent authentication (seven payloads, previously counted ZIP excluded).
+- Ten runs, 18/18 comparison groups, 21,780 pointwise comparisons, no threshold exceedance; A4/A5 identical, OPA1655/1656 equivalent in this fixture only. Original models and solver pins retained, OPA1655 controlled unqualified. No namespace rewrite. Private native RAW/log replay local, no vendor redistribution. MA02A-F01 OPEN: sampled gain peaks 69.5065 V/V at 5.30884 MHz (OPA165x), 54.9758 V/V at 9.44061 MHz (OPA1612). No physical stability conclusion.
+- **ONE next bounded transaction:** MA-02B/C consolidated after independent Git, Dropbox, exact-HEAD CI verification. Native measurement cross-check and source/feedback impedance discrimination first; manufacturer conditions; DM/CM, input admittance/output impedance; actual SCH103 OPA1612 feedback receiver complex PRE_EQ admittance, simplification only if evidenced. MA-02D deferred until needed; MA-03 eight-case factorial and later current-condition sensitivity remain. No model changes or allocations.
+- SA-01/02 historical only, SA-03..10 OPEN, 13 numerical gaps, six whole-board risks OPEN. Preserve all functional, numerical, mechanical, screening, connectivity, recoverability and assurance obligations. Final routing FALSE, layout freeze FALSE, BOM freeze FALSE, manufacturing release FALSE. Standard Chat only.
+
+---
+
+## HISTORICAL — S35B-R02 PH07C3C Stage A MA-01 OPA1655 source review checkpoint (15 December 2026)
 
 **Classification:** MA-01 REVIEW ACCEPTED; CONTROLLED UNQUALIFIED CANDIDATE; MODEL ADEQUACY OPEN; PCB ALLOCATIONS UNASSIGNED; NOT FOR FABRICATION. User explicitly accepted MA-01 dispositions D01–D10.
 
